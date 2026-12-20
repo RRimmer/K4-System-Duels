@@ -23,6 +23,14 @@
 
 This repository contains source code. For a live server use CounterStrikeSharp **1.0.381+**, [K4-System](https://github.com/karola3vax/K4-System) with its shared API and the Duels Panorama addon. The HUD runs independently of PMM. See [installation](INSTALL.md) and [changes](CHANGELOG.md).
 
+### Steam Workshop · MultiAddonManager
+
+The addon is already available on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3823363089). Add this line to your MultiAddonManager configuration.
+
+```cfg
+mm_extra_addons "3823363089"
+```
+
 ### Build from source
 
 Use the .NET 10 SDK. Run these commands from the repository root. Tests use temporary SQLite storage and inspect the editable Panorama files.
@@ -49,6 +57,14 @@ For a full package on Windows, install CS2 Workshop Tools and run the following 
 - Игроки выбирают оружие, комплект, режим и ставку опыта K4. Вызов и условия можно подтвердить в меню или командой `!dy`, отказаться — через `!dn`.
 - В истории доступны дата, участники, условия, длительность и результат каждого боя. Личные настройки, рейтинг и арены хранятся в SQLite или MySQL.
 - Создатель отмечает точки на готовой карте через `!dadmin`. Если на сервере нет других людей, можно проверить арену с ботом через `!dbot`.
+
+### Steam Workshop · MultiAddonManager
+
+Аддон уже загружен в [Мастерскую Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3823363089). Добавьте эту строку в конфигурацию MultiAddonManager.
+
+```cfg
+mm_extra_addons "3823363089"
+```
 
 ### Сборка и доработка
 
