@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Authors>Rimmer</Authors>
+    <RootNamespace>K4Duels</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../K4-SharedApi/K4-SharedApi.csproj" Private="false" />
+  </ItemGroup>
+</Project>

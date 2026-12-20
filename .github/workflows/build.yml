@@ -1,0 +1,26 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Reject local drafts and generated files
+        run: |
+          if git ls-files | grep -Ei '(^|/)(RELEASE-.*[.]md|bin/|obj/|Game-addonmanager/)|[.](dll|zip|db|vtex_c|vxml_c|vcss_c)$'; then
+            exit 1
+          fi
+      - run: dotnet restore K4-System-Duels.sln
+      - run: dotnet build K4-System-Duels.sln -c Release --no-restore
+      - run: dotnet run --project tests -c Release --no-build

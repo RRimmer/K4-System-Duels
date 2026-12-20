@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/Language.cs" />
+    <Compile Include="../src/History.cs" />
+    <Compile Include="../src/Rules.cs;../src/ArenaStore.cs;../src/Database.cs;../src/StorageConfig.cs;../src/SaveQueue.cs" />
+  </ItemGroup>
+</Project>

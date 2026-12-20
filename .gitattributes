@@ -1,0 +1,9 @@
+* text=auto
+*.xml text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.cmd text eol=crlf
+*.png binary
+
+*.jpg binary
+RELEASE-*.md export-ignore

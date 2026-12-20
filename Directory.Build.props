@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <DuelDefaults>$(MSBuildThisFileDirectory)</DuelDefaults>
+    <DuelDefaults Condition="Exists('$(MSBuildThisFileDirectory)src/Defaults/config.example.jsonc')">$(MSBuildThisFileDirectory)src/Defaults/</DuelDefaults>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'K4-SharedApi'">
+    <EmbeddedResource Include="$(DuelDefaults)config.example.jsonc;$(DuelDefaults)storage.example.jsonc;$(DuelDefaults)Lang/ru.jsonc;$(DuelDefaults)Lang/en.jsonc">
+      <LogicalName>Duels.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.12" />
+    <PackageReference Include="SQLitePCLRaw.provider.e_sqlite3" Version="2.1.12" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Duels.Tests'">
+    <PackageReference Include="CounterStrikeSharp.API" Version="1.0.380" ExcludeAssets="runtime" Condition="'$(CssRoot)' == ''" />
+    <Reference Include="CounterStrikeSharp.API" HintPath="$(CssRoot)/api/CounterStrikeSharp.API.dll" Private="false" Condition="'$(CssRoot)' != ''" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,674 @@
+<root>
+  <styles>
+    <include src="s2r://panorama/styles/csgostyles.vcss_c" />
+    <include src="s2r://panorama/styles/custom_game/k4_duels.vcss_c" />
+  </styles>
+  <Panel class="kd-root" hittest="false">
+    <Panel class="kd-markers" hittest="false">
+      <Panel id="kd-ct-9" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-9-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-9-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-8" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-8-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-8-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-7" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-7-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-7-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-6" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-6-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-6-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-5" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-5-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-5-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-4" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-4-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-4-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-3" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-3-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-3-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-2" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-2-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-2-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-1" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-1-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-1-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-ct-0" class="kd-marker kd-side-ct" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-0-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-0-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel class="kd-score-gap" hittest="false" />
+      <Panel id="kd-t-0" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-0-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-0-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-1" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-1-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-1-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-2" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-2-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-2-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-3" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-3-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-3-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-4" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-4-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-4-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-5" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-5-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-5-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-6" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-6-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-6-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-7" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-7-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-7-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-8" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-8-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-8-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-t-9" class="kd-marker kd-side-t" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-9-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-9-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+    </Panel>
+    <Panel class="kd-markers" hittest="false">
+      <Panel id="kd-ct-list" class="kd-marker kd-side-ct kd-full-team" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-ct-list-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-ct-list-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel class="kd-score-gap" hittest="false" />
+      <Panel id="kd-t-list" class="kd-marker kd-side-t kd-full-team" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-t-list-label" class="kd-mark-label stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-t-list-name" class="kd-mark-name stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+    </Panel>
+    <Panel id="kd-tip" class="kd-tip kd-hide" hittest="false">
+      <Panel class="kd-tip-head" hittest="false">
+        <Panel class="kd-icon ic-swords" hittest="false" />
+        <Label id="kd-tip-title" class="kd-tip-title stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-tip-clock" class="kd-tip-clock stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Label id="kd-tip-body" class="kd-tip-body stratum-medium-tf" text="{s:v}" hittest="false" />
+      <Panel class="kd-track" hittest="false">
+        <Panel id="kd-tip-fill" class="kd-fill" hittest="false" />
+      </Panel>
+    </Panel>
+    <Panel id="kd-box" class="kd-box kd-hide">
+      <Panel class="kd-header">
+        <Label class="kd-mark stratum-bold-tf" text="»" hittest="false" />
+        <Label id="kd-tr-menu-brand" class="kd-brand stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Button id="kd-tools" class="kd-close kd-tools kd-hide"><Panel class="kd-icon ic-settings " hittest="false" /></Button>
+        <Button id="kd-close" class="kd-close"><Label class="kd-caption kd-cross stratum-bold-tf" text="×" hittest="false" /></Button>
+      </Panel>
+      <Panel class="kd-title-row">
+        <Label id="kd-title" class="kd-title stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Panel class="kd-contextrow" hittest="false">
+          <Label id="kd-context" class="kd-context kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Panel id="kd-eye" class="kd-icon ic-eye kd-hide" hittest="false" />
+        </Panel>
+        <Panel id="kd-time" class="kd-time kd-hide"><Panel class="kd-icon ic-clock " hittest="false" /><Label id="kd-clock" class="kd-clock stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+      </Panel>
+      <Panel id="kd-track" class="kd-track kd-hide"><Panel id="kd-fill" class="kd-fill" /></Panel>
+      <Panel id="kd-profile" class="kd-profile kd-hide">
+        <Panel class="kd-id">
+          <Label id="kd-name" class="kd-name stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-team" class="kd-meta stratum-medium-tf" text="{s:v}" hittest="false" />
+        </Panel>
+        <Panel class="kd-xp">
+          <Label id="kd-tr-menu-title" class="kd-meta stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-balance" class="kd-name stratum-bold-tf" text="{s:v}" hittest="false" />
+        </Panel>
+        <Panel class="kd-stats">
+          <Panel class="kd-stat">
+            <Label id="kd-wins" class="kd-number stratum-bold-tf" text="{s:v}" hittest="false" />
+            <Label id="kd-tr-menu-wins" class="kd-statlabel stratum-medium-tf" text="{s:v}" hittest="false" />
+          </Panel>
+          <Panel class="kd-stat">
+            <Label id="kd-losses" class="kd-number stratum-bold-tf" text="{s:v}" hittest="false" />
+            <Label id="kd-tr-menu-losses" class="kd-statlabel stratum-medium-tf" text="{s:v}" hittest="false" />
+          </Panel>
+          <Panel class="kd-stat">
+            <Label id="kd-ratio" class="kd-number stratum-bold-tf" text="{s:v}" hittest="false" />
+            <Label id="kd-tr-menu-ratio" class="kd-statlabel stratum-medium-tf" text="{s:v}" hittest="false" />
+          </Panel>
+        </Panel>
+      </Panel>
+      <Button id="kd-challenge" class="kd-action kd-hide kd-wide kd-primary"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-lock kd-lock" hittest="false" /><Label id="kd-challenge-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+      <Label id="kd-reason" class="kd-reason kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+      <Button id="kd-resume" class="kd-action kd-hide kd-wide"><Label id="kd-resume-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+      <Panel id="kd-home" class="kd-stack kd-hide">
+        <Button id="kd-top" class="kd-entry link"><Panel class="kd-icon ic-cup " hittest="false" /><Label id="kd-tr-menu-top" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-history" class="kd-entry link"><Panel class="kd-icon ic-history " hittest="false" /><Label id="kd-tr-menu-history" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-settings" class="kd-entry link"><Panel class="kd-icon ic-settings " hittest="false" /><Label id="kd-tr-menu-settings" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-manage" class="kd-entry link kd-hide"><Panel class="kd-icon ic-map " hittest="false" /><Label id="kd-tr-menu-admin" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label class="kd-key stratum-bold-tf" text="!dadmin" hittest="false" /></Button>
+      </Panel>
+      <Label id="kd-sub" class="kd-sub kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+      <Panel id="kd-vs" class="kd-vs kd-hide"><Panel class="kd-side"><Label id="kd-a-team" class="kd-side-team stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-a-name" class="kd-side-name stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-a-stat" class="kd-side-stat stratum-bold-tf" text="{s:v}" hittest="false" /></Panel><Label id="kd-tr-menu-vs" class="kd-versus stratum-bold-tf" text="{s:v}" hittest="false" /><Panel class="kd-side"><Label id="kd-b-team" class="kd-side-team stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-b-name" class="kd-side-name stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-b-stat" class="kd-side-stat stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Panel>
+      <Panel id="kd-prefs" class="kd-stack kd-hide">
+        <Button id="kd-auto" class="kd-switch"><Panel class="kd-switchtext" hittest="false"><Label id="kd-tr-prefs-auto" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-tr-prefs-autoHelp" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel><Panel class="kd-toggle" hittest="false"><Panel class="kd-knob" hittest="false" /></Panel></Button>
+        <Button id="kd-decline" class="kd-switch"><Panel class="kd-switchtext" hittest="false"><Label id="kd-tr-prefs-decline" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-tr-prefs-declineHelp" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel><Panel class="kd-toggle" hittest="false"><Panel class="kd-knob" hittest="false" /></Panel></Button>
+        <Button id="kd-remember" class="kd-switch"><Panel class="kd-switchtext" hittest="false"><Label id="kd-tr-prefs-remember" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-tr-prefs-rememberHelp" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel><Panel class="kd-toggle" hittest="false"><Panel class="kd-knob" hittest="false" /></Panel></Button>
+        <Button id="kd-tips" class="kd-switch"><Panel class="kd-switchtext" hittest="false"><Label id="kd-tr-prefs-tips" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-tr-prefs-tipsHelp" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel><Panel class="kd-toggle" hittest="false"><Panel class="kd-knob" hittest="false" /></Panel></Button>
+      </Panel>
+      <Panel id="kd-admin" class="kd-stack kd-hide">
+        <Panel class="kd-adminhead"><Label class="kd-key stratum-bold-tf" text="!dueladmin    !dadmin" hittest="false" /><Label id="kd-free" class="kd-help stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+        <Button id="kd-new" class="kd-action kd-primary kd-wide"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-plus " hittest="false" /><Label id="kd-tr-arena-create" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+        <Panel id="kd-admin0" class="kd-adminrow kd-hide">
+          <Button id="kd-thumb0" class="kd-thumb kd-image"><Panel class="kd-icon ic-expand kd-expand" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /></Button>
+          <Panel class="kd-switchtext"><Label id="kd-admin0-name" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-admin0-file" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Button id="kd-edit0" class="kd-edit"><Panel class="kd-icon ic-edit " hittest="false" /><Label id="kd-tr-arena-edit" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+          <Panel class="kd-occupied"><Panel class="kd-icon ic-lock " hittest="false" /><Label id="kd-tr-arena-busy" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+        </Panel>
+        <Panel id="kd-admin1" class="kd-adminrow kd-hide">
+          <Button id="kd-thumb1" class="kd-thumb kd-image"><Panel class="kd-icon ic-expand kd-expand" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /></Button>
+          <Panel class="kd-switchtext"><Label id="kd-admin1-name" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-admin1-file" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Button id="kd-edit1" class="kd-edit"><Panel class="kd-icon ic-edit " hittest="false" /><Label id="kd-tr-arena-edit-2" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+          <Panel class="kd-occupied"><Panel class="kd-icon ic-lock " hittest="false" /><Label id="kd-tr-arena-busy-2" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+        </Panel>
+        <Panel id="kd-admin2" class="kd-adminrow kd-hide">
+          <Button id="kd-thumb2" class="kd-thumb kd-image"><Panel class="kd-icon ic-expand kd-expand" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /></Button>
+          <Panel class="kd-switchtext"><Label id="kd-admin2-name" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-admin2-file" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Button id="kd-edit2" class="kd-edit"><Panel class="kd-icon ic-edit " hittest="false" /><Label id="kd-tr-arena-edit-3" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+          <Panel class="kd-occupied"><Panel class="kd-icon ic-lock " hittest="false" /><Label id="kd-tr-arena-busy-3" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+        </Panel>
+        <Panel id="kd-admin3" class="kd-adminrow kd-hide">
+          <Button id="kd-thumb3" class="kd-thumb kd-image"><Panel class="kd-icon ic-expand kd-expand" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /></Button>
+          <Panel class="kd-switchtext"><Label id="kd-admin3-name" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-admin3-file" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Button id="kd-edit3" class="kd-edit"><Panel class="kd-icon ic-edit " hittest="false" /><Label id="kd-tr-arena-edit-4" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+          <Panel class="kd-occupied"><Panel class="kd-icon ic-lock " hittest="false" /><Label id="kd-tr-arena-busy-4" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+        </Panel>
+        <Panel id="kd-admin4" class="kd-adminrow kd-hide">
+          <Button id="kd-thumb4" class="kd-thumb kd-image"><Panel class="kd-icon ic-expand kd-expand" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /></Button>
+          <Panel class="kd-switchtext"><Label id="kd-admin4-name" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-admin4-file" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Button id="kd-edit4" class="kd-edit"><Panel class="kd-icon ic-edit " hittest="false" /><Label id="kd-tr-arena-edit-5" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+          <Panel class="kd-occupied"><Panel class="kd-icon ic-lock " hittest="false" /><Label id="kd-tr-arena-busy-5" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+        </Panel>
+        <Panel id="kd-admin5" class="kd-adminrow kd-hide">
+          <Button id="kd-thumb5" class="kd-thumb kd-image"><Panel class="kd-icon ic-expand kd-expand" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /></Button>
+          <Panel class="kd-switchtext"><Label id="kd-admin5-name" class="kd-entryname stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-admin5-file" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Button id="kd-edit5" class="kd-edit"><Panel class="kd-icon ic-edit " hittest="false" /><Label id="kd-tr-arena-edit-6" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+          <Panel class="kd-occupied"><Panel class="kd-icon ic-lock " hittest="false" /><Label id="kd-tr-arena-busy-6" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+        </Panel>
+      </Panel>
+      <Button id="kd-large" class="kd-hide kd-image kd-large"></Button>
+      <Panel id="kd-legend" class="kd-hide kd-legend">
+        <Label id="kd-tr-arena-tLabel" class="kd-legend-t stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-tr-arena-ctLabel" class="kd-legend-ct stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-plan" class="kd-plan kd-image kd-hide" hittest="false">
+        <Label id="kd-tr-player-t" class="kd-t-marker stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-tr-player-ct" class="kd-ct-marker stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-banner" class="kd-banner kd-hide">
+        <Panel class="kd-banner-title"><Label id="kd-tr-arena-map" class="kd-description stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-arena-name" class="kd-map-title stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+        <Button id="kd-cover" class="kd-cover kd-image"><Panel class="kd-icon ic-expand kd-expand" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /></Button>
+      </Panel>
+      <Panel id="kd-result" class="kd-stack kd-result kd-hide">
+        <Label id="kd-outcome" class="kd-outcome stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-change" class="kd-change stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-total" class="kd-description stratum-medium-tf" text="{s:v}" hittest="false" />
+      </Panel>
+      <Panel id="kd-points" class="kd-picks kd-hide"><Button id="kd-ct" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-arena-ct" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-t" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-arena-t" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button></Panel>
+      <Button id="kd-line0" class="kd-entry kd-hide">
+        <Label id="kd-line0-side" class="kd-side-team kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line0-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line0-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line1" class="kd-entry kd-hide">
+        <Label id="kd-line1-side" class="kd-side-team kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line1-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line1-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line2" class="kd-entry kd-hide">
+        <Label id="kd-line2-side" class="kd-side-team kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line2-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line2-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line3" class="kd-entry kd-hide">
+        <Label id="kd-line3-side" class="kd-side-team kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line3-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line3-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line4" class="kd-entry kd-hide">
+        <Label id="kd-line4-side" class="kd-side-team kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line4-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line4-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line5" class="kd-entry kd-hide">
+        <Label id="kd-line5-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line5-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line6" class="kd-entry kd-hide">
+        <Label id="kd-line6-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line6-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line7" class="kd-entry kd-hide">
+        <Label id="kd-line7-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line7-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line8" class="kd-entry kd-hide">
+        <Label id="kd-line8-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line8-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Button id="kd-line9" class="kd-entry kd-hide">
+        <Label id="kd-line9-name" class="kd-entryname stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Label id="kd-line9-detail" class="kd-detail stratum-bold-tf" text="{s:v}" hittest="false" />
+      </Button>
+      <Panel id="kd-records" class="kd-records kd-hide">
+        <Button id="kd-record0" class="kd-record kd-hide">
+          <Label id="kd-record0-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record0-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record1" class="kd-record kd-hide">
+          <Label id="kd-record1-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record1-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record2" class="kd-record kd-hide">
+          <Label id="kd-record2-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record2-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record3" class="kd-record kd-hide">
+          <Label id="kd-record3-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record3-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record4" class="kd-record kd-hide">
+          <Label id="kd-record4-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record4-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record5" class="kd-record kd-hide">
+          <Label id="kd-record5-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record5-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record6" class="kd-record kd-hide">
+          <Label id="kd-record6-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record6-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record7" class="kd-record kd-hide">
+          <Label id="kd-record7-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record7-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record8" class="kd-record kd-hide">
+          <Label id="kd-record8-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record8-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record9" class="kd-record kd-hide">
+          <Label id="kd-record9-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record9-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record10" class="kd-record kd-hide">
+          <Label id="kd-record10-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record10-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record11" class="kd-record kd-hide">
+          <Label id="kd-record11-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record11-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record12" class="kd-record kd-hide">
+          <Label id="kd-record12-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record12-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record13" class="kd-record kd-hide">
+          <Label id="kd-record13-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record13-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record14" class="kd-record kd-hide">
+          <Label id="kd-record14-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record14-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record15" class="kd-record kd-hide">
+          <Label id="kd-record15-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record15-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record16" class="kd-record kd-hide">
+          <Label id="kd-record16-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record16-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record17" class="kd-record kd-hide">
+          <Label id="kd-record17-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record17-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record18" class="kd-record kd-hide">
+          <Label id="kd-record18-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record18-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record19" class="kd-record kd-hide">
+          <Label id="kd-record19-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record19-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record20" class="kd-record kd-hide">
+          <Label id="kd-record20-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record20-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record21" class="kd-record kd-hide">
+          <Label id="kd-record21-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record21-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record22" class="kd-record kd-hide">
+          <Label id="kd-record22-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record22-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record23" class="kd-record kd-hide">
+          <Label id="kd-record23-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record23-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record24" class="kd-record kd-hide">
+          <Label id="kd-record24-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record24-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record25" class="kd-record kd-hide">
+          <Label id="kd-record25-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record25-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record26" class="kd-record kd-hide">
+          <Label id="kd-record26-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record26-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record27" class="kd-record kd-hide">
+          <Label id="kd-record27-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record27-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record28" class="kd-record kd-hide">
+          <Label id="kd-record28-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record28-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record29" class="kd-record kd-hide">
+          <Label id="kd-record29-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record29-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record30" class="kd-record kd-hide">
+          <Label id="kd-record30-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record30-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record31" class="kd-record kd-hide">
+          <Label id="kd-record31-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record31-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record32" class="kd-record kd-hide">
+          <Label id="kd-record32-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record32-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record33" class="kd-record kd-hide">
+          <Label id="kd-record33-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record33-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record34" class="kd-record kd-hide">
+          <Label id="kd-record34-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record34-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record35" class="kd-record kd-hide">
+          <Label id="kd-record35-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record35-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record36" class="kd-record kd-hide">
+          <Label id="kd-record36-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record36-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record37" class="kd-record kd-hide">
+          <Label id="kd-record37-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record37-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record38" class="kd-record kd-hide">
+          <Label id="kd-record38-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record38-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record39" class="kd-record kd-hide">
+          <Label id="kd-record39-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record39-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record40" class="kd-record kd-hide">
+          <Label id="kd-record40-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record40-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record41" class="kd-record kd-hide">
+          <Label id="kd-record41-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record41-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record42" class="kd-record kd-hide">
+          <Label id="kd-record42-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record42-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record43" class="kd-record kd-hide">
+          <Label id="kd-record43-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record43-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record44" class="kd-record kd-hide">
+          <Label id="kd-record44-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record44-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record45" class="kd-record kd-hide">
+          <Label id="kd-record45-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record45-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record46" class="kd-record kd-hide">
+          <Label id="kd-record46-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record46-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record47" class="kd-record kd-hide">
+          <Label id="kd-record47-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record47-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record48" class="kd-record kd-hide">
+          <Label id="kd-record48-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record48-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record49" class="kd-record kd-hide">
+          <Label id="kd-record49-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record49-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record50" class="kd-record kd-hide">
+          <Label id="kd-record50-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record50-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record51" class="kd-record kd-hide">
+          <Label id="kd-record51-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record51-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record52" class="kd-record kd-hide">
+          <Label id="kd-record52-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record52-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record53" class="kd-record kd-hide">
+          <Label id="kd-record53-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record53-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record54" class="kd-record kd-hide">
+          <Label id="kd-record54-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record54-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record55" class="kd-record kd-hide">
+          <Label id="kd-record55-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record55-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record56" class="kd-record kd-hide">
+          <Label id="kd-record56-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record56-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record57" class="kd-record kd-hide">
+          <Label id="kd-record57-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record57-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record58" class="kd-record kd-hide">
+          <Label id="kd-record58-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record58-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record59" class="kd-record kd-hide">
+          <Label id="kd-record59-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record59-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record60" class="kd-record kd-hide">
+          <Label id="kd-record60-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record60-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record61" class="kd-record kd-hide">
+          <Label id="kd-record61-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record61-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record62" class="kd-record kd-hide">
+          <Label id="kd-record62-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record62-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+        <Button id="kd-record63" class="kd-record kd-hide">
+          <Label id="kd-record63-names" class="kd-pair stratum-bold-tf" text="{s:v}" hittest="false" />
+          <Label id="kd-record63-date" class="kd-date stratum-medium-tf" text="{s:v}" hittest="false" />
+          <Label class="kd-more stratum-bold-tf" text="»" hittest="false" />
+        </Button>
+      </Panel>
+      <Panel id="kd-pages" class="kd-pages kd-hide">
+        <Button id="kd-prev" class="kd-arrow"><Label id="kd-tr-menu-back" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Label id="kd-page" class="kd-value stratum-medium-tf" text="{s:v}" hittest="false" />
+        <Button id="kd-next" class="kd-arrow"><Label id="kd-tr-menu-next" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+      </Panel>
+      <Panel id="kd-setup" class="kd-setup kd-hide">
+          <Panel class="kd-section"><Label id="kd-tr-arena-map-2" class="kd-field stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-map-info" class="kd-help stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Panel class="kd-arenas">
+            <Button id="kd-hero" class="kd-hero kd-image"><Panel class="kd-icon ic-expand kd-expand" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /><Panel class="kd-any" hittest="false"><Panel class="kd-icon ic-shuffle " hittest="false" /><Label id="kd-tr-arena-any" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+            <Panel class="kd-chooser">
+              <Button id="kd-random" class="kd-pick kd-random"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-shuffle " hittest="false" /><Label id="kd-tr-arena-random" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /><Panel class="kd-icon ic-check kd-check" hittest="false" /></Panel></Button>
+              <Panel class="kd-maprow"><Button id="kd-map0" class="kd-place kd-hide"><Panel class="kd-art" hittest="false"><Panel class="kd-image" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /><Panel class="kd-icon ic-lock kd-lock" hittest="false" /><Panel class="kd-icon ic-check kd-tick" hittest="false" /></Panel><Label id="kd-map0-name" class="kd-mapname stratum-bold-tf" text="{s:v}" hittest="false" /></Button><Button id="kd-map1" class="kd-place kd-hide"><Panel class="kd-art" hittest="false"><Panel class="kd-image" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /><Panel class="kd-icon ic-lock kd-lock" hittest="false" /><Panel class="kd-icon ic-check kd-tick" hittest="false" /></Panel><Label id="kd-map1-name" class="kd-mapname stratum-bold-tf" text="{s:v}" hittest="false" /></Button><Button id="kd-map2" class="kd-place kd-hide"><Panel class="kd-art" hittest="false"><Panel class="kd-image" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /><Panel class="kd-icon ic-lock kd-lock" hittest="false" /><Panel class="kd-icon ic-check kd-tick" hittest="false" /></Panel><Label id="kd-map2-name" class="kd-mapname stratum-bold-tf" text="{s:v}" hittest="false" /></Button></Panel>
+              <Panel class="kd-maprow"><Button id="kd-map3" class="kd-place kd-hide"><Panel class="kd-art" hittest="false"><Panel class="kd-image" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /><Panel class="kd-icon ic-lock kd-lock" hittest="false" /><Panel class="kd-icon ic-check kd-tick" hittest="false" /></Panel><Label id="kd-map3-name" class="kd-mapname stratum-bold-tf" text="{s:v}" hittest="false" /></Button><Button id="kd-map4" class="kd-place kd-hide"><Panel class="kd-art" hittest="false"><Panel class="kd-image" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /><Panel class="kd-icon ic-lock kd-lock" hittest="false" /><Panel class="kd-icon ic-check kd-tick" hittest="false" /></Panel><Label id="kd-map4-name" class="kd-mapname stratum-bold-tf" text="{s:v}" hittest="false" /></Button><Button id="kd-map5" class="kd-place kd-hide"><Panel class="kd-art" hittest="false"><Panel class="kd-image" hittest="false" /><Panel class="kd-icon ic-map kd-blank" hittest="false" /><Panel class="kd-icon ic-lock kd-lock" hittest="false" /><Panel class="kd-icon ic-check kd-tick" hittest="false" /></Panel><Label id="kd-map5-name" class="kd-mapname stratum-bold-tf" text="{s:v}" hittest="false" /></Button></Panel>
+            </Panel>
+          </Panel>
+          <Panel id="kd-map-pages" class="kd-pages kd-hide"><Button id="kd-map-prev" class="kd-arrow"><Label id="kd-tr-menu-back-2" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button><Label id="kd-map-page" class="kd-value stratum-bold-tf" text="{s:v}" hittest="false" /><Button id="kd-map-next" class="kd-arrow"><Label id="kd-tr-menu-next-2" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button></Panel>
+          <Panel class="kd-section"><Label id="kd-tr-setup-weapon" class="kd-field stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Panel class="kd-picks"><Button id="kd-weapon0" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-0" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon1" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-1" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon2" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-2" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon3" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-3" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon4" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-4" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon5" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-5" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon6" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-6" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button></Panel>
+          <Panel class="kd-picks"><Button id="kd-weapon7" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-7" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon8" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-8" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon9" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-9" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon10" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-10" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon11" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-11" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon12" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-12" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-weapon13" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-weapon-13" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button></Panel>
+          <Panel class="kd-section"><Label id="kd-tr-setup-kit" class="kd-field stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-kit-note" class="kd-help stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Panel class="kd-picks"><Button id="kd-kit0" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-kit-0" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-kit1" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-kit-1" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-kit2" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-kit-2" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button></Panel>
+          <Panel class="kd-picks"><Button id="kd-kit3" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-kit-3" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-kit4" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-kit-4" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-kit5" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-kit-5" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button></Panel>
+          <Panel class="kd-section"><Label id="kd-tr-setup-mode" class="kd-field stratum-bold-tf" text="{s:v}" hittest="false" /><Label id="kd-mode-note" class="kd-help stratum-bold-tf" text="{s:v}" hittest="false" /></Panel>
+          <Panel class="kd-picks"><Button id="kd-mode0" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-mode-0" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-mode1" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-mode-1" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-mode2" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-mode-2" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button><Button id="kd-mode3" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-tr-mode-3" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button></Panel>
+          <Panel id="kd-xp-options" class="kd-picks">
+            <Button id="kd-xp0" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-xp0-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+            <Button id="kd-xp50" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-xp50-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+            <Button id="kd-xp100" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-xp100-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+            <Button id="kd-xp200" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-xp200-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+            <Button id="kd-xp400" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-xp400-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+            <Button id="kd-xp500" class="kd-pick"><Panel class="kd-inline" hittest="false"><Panel class="kd-icon ic-check kd-check" hittest="false" /><Label id="kd-xp500-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Panel></Button>
+          </Panel>
+      </Panel>
+      <Label id="kd-note" class="kd-note kd-hide stratum-medium-tf" text="{s:v}" hittest="false" />
+      <Label id="kd-hint" class="kd-hint kd-hide stratum-medium-tf" text="{s:v}" hittest="false" />
+      <Panel class="kd-footer">
+        <Button id="kd-back" class="kd-action kd-hide kd-secondary"><Label id="kd-back-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-cancel" class="kd-action kd-hide kd-secondary"><Label id="kd-cancel-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-erase" class="kd-action kd-hide kd-danger"><Label id="kd-erase-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-send" class="kd-action kd-hide kd-primary"><Label id="kd-send-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-agree" class="kd-action kd-hide kd-primary"><Label id="kd-agree-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-confirm" class="kd-action kd-hide kd-primary"><Label id="kd-confirm-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+        <Button id="kd-fight" class="kd-action kd-hide kd-primary"><Label id="kd-fight-text" class="kd-caption stratum-bold-tf" text="{s:v}" hittest="false" /></Button>
+      </Panel>
+    </Panel>
+    <Panel id="kd-count" class="kd-count kd-hide" hittest="false">
+      <Label id="kd-count3" class="kd-digit kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+      <Label id="kd-count2" class="kd-digit kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+      <Label id="kd-count1" class="kd-digit kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+      <Label id="kd-go" class="kd-go kd-hide stratum-bold-tf" text="{s:v}" hittest="false" />
+      <Label id="kd-count-note" class="kd-count-note kd-hide stratum-medium-tf" text="{s:v}" hittest="false" />
+    </Panel>
+    <Panel id="kd-hud" class="kd-hud kd-hide" hittest="false">
+      <Label id="kd-hud-title" class="kd-headline stratum-bold-tf" text="{s:v}" hittest="false" />
+      <Label id="kd-hud-note" class="kd-subline stratum-medium-tf" text="{s:v}" hittest="false" />
+    </Panel>
+  </Panel>
+</root>
