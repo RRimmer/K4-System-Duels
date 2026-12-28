@@ -8,9 +8,6 @@ internal sealed record Options(int Weapon = 0, Kit Gear = Kit.Full, Mode Mode = 
 {
     internal static readonly string[] Names = ["AK-47", "AWP", "USP-S", "Нож", "Deagle", "Glock-18", "M4A4", "M4A1-S", "SSG 08", "P250", "MP9", "MAC-10", "MP7", "Случайно"];
     internal static readonly string[] Items = ["ak47", "awp", "usp_silencer", "knife", "deagle", "glock", "m4a1", "m4a1_silencer", "ssg08", "p250", "mp9", "mac10", "mp7"];
-    internal static readonly string[] GearNames = ["Полный комплект", "Только гранаты", "Броня и шлем", "Только броня", "Без снаряжения", "Случайный комплект"];
-    internal static readonly string[] Hints = ["Гранаты, броня и шлем", "Без брони и шлема", "Без гранат", "Без шлема и гранат", "Только выбранное оружие", "Одинаковый комплект для обоих"];
-    internal static readonly string[] Modes = ["Классика", "Только в голову", "1 HP", "Без прицела"];
     internal bool Valid => (uint)Weapon < Names.Length && Enum.IsDefined(Gear) && Enum.IsDefined(Mode)
         && Compatible(Weapon, Mode);
     internal static bool Compatible(int weapon, Mode mode) => mode switch
@@ -85,15 +82,19 @@ internal sealed class Flow(bool live, double now, bool practice = false)
     }
 
     public bool Live => live;
+    public bool UsesRoundClock => live && !practice;
+    private double _startedAt;
+    internal bool IsRoundFight => UsesRoundClock && Stage == Stage.Fighting;
+    internal bool HoldsRestart(bool teleported) => teleported && Committed && !live;
     // Positive selects A, negative selects B. Dead players retain the higher-HP rule.
-    internal int TimeoutResult(string policy, int teamA, int hpA, int hpB) => !live ? hpA.CompareTo(hpB) : policy switch
+    internal int TimeoutResult(string policy, int teamA, int hpA, int hpB) => !live ? hpA.CompareTo(hpB) : (UsesRoundClock ? "CT" : policy) switch
     {
         "HP" => hpB.CompareTo(hpA),
         "DRAW" => 0,
         _ => teamA == 3 ? 1 : -1
     };
     internal int ElapsedMs(double time) => Stage != Stage.Fighting ? 0 :
-        (int)Math.Round(Math.Clamp(time - (Until - Fight), 0, Fight) * 1000);
+        (int)Math.Round(Math.Max(0, Math.Min(time, Until) - _startedAt) * 1000);
     internal bool ScoreTimeout(bool equalHealth) => live || !equalHealth;
     public bool Practice => practice;
     private double? BotReplyAt => !practice ? null : Stage switch
@@ -103,12 +104,16 @@ internal sealed class Flow(bool live, double now, bool practice = false)
         _ => null
     };
     public bool BotReplyDue(double time) => time < Until && BotReplyAt is double at && time >= at;
-    public int SecondsLeft(double time) => Math.Max(0, (int)Math.Ceiling((BotReplyAt ?? Until) - time));
+    public int SecondsLeft(double time) => IsRoundFight ? 0 : Math.Max(0, (int)Math.Ceiling((BotReplyAt ?? Until) - time));
     public int BarSeconds => Stage == Stage.Configure ? Setup : practice ? (Stage == Stage.Invite ? 1 : 2) : Accept;
     public static bool CanPractice(bool creator, bool otherHumans) => creator && !otherHumans;
     public bool AutoReply(bool enabled) => !practice && enabled && Stage is Stage.Invite or Stage.Review;
     public bool Rated(bool scored) => scored && !practice;
-    public bool ReturnGear(bool scored, int result) => Live && (!scored || result >= 0);
+    public bool ReturnGear(bool scored, int result, bool timeout = false) => Live && (timeout || !scored || result >= 0);
+    public bool ProtectSurvivors(bool scored, bool timeout, bool draw) => Live && (timeout || scored && draw);
+    // Without a kill, a normal elimination/target saved event can be the first notice of expiry.
+    public bool RoundTimeout(int reason, bool hasVictim, bool clockExpired) =>
+        IsRoundFight && !hasVictim && (reason == 12 || clockExpired && reason is 8 or 9 or 10 or 13 or 14);
     public Stage Stage { get; private set; } = Stage.Invite;
     public double Until { get; private set; } = now + Accept;
     public bool Committed => Stage >= Stage.Countdown;
@@ -125,7 +130,9 @@ internal sealed class Flow(bool live, double now, bool practice = false)
     {
         if (Stage != Stage.Countdown || time < Until) return false;
         Stage = Stage.Fighting;
-        Until = time + Fight;
+        _startedAt = time;
+        // A live PvP match ends with the engine round. No independent 30-second cutoff.
+        Until = UsesRoundClock ? double.PositiveInfinity : time + Fight;
         return true;
     }
     public static bool CanInvite(int a, int b, bool aliveA, bool aliveB, bool live)
@@ -137,12 +144,52 @@ internal sealed class Flow(bool live, double now, bool practice = false)
     // Both spectators keep their original team in Member. Only the arena assignments change.
     public static (int Host, int Guest) Teams(int guest) => guest == 2 ? (3, 2) : (2, 3);
     public static int MainWinner(bool hadBoth, bool t, bool ct, bool bomb) =>
-        !hadBoth || t == ct ? 0 : t ? 2 : bomb ? 0 : 3;
+        !hadBoth ? 0 : !ct && (t || bomb) ? 2 : ct && !t && !bomb ? 3 : 0;
     // Only confirmed, isolated pairs can play during the delay before round_prestart.
     public bool CanPlayDuringBreak(bool teleported, int reason) =>
-        teleported && Committed && !Live && reason is not (16 or 17 or 18);
+        HoldsRestart(teleported) && reason is not (16 or 17 or 18);
     public double FightDeadline => Until + (Stage == Stage.Countdown ? Fight : 0);
-    public static int ExtraSeconds(float remaining) => Math.Max(0, (int)Math.Ceiling(Start + Fight + 1 - remaining));
+    // RoundTime is an integer. Recheck at actual unfreeze to account for a late polling tick.
+    public static int ExtraSeconds(double remaining, double countdown = 0) =>
+        Math.Max(0, (int)Math.Ceiling(countdown + Fight - remaining));
+}
+
+// Save real round payouts without keeping kill rewards from the temporary arena.
+// round_end can be dispatched before or after CS2 changes the account.
+internal struct ArenaCash(int original)
+{
+    internal int Balance { get; private set; } = original;
+    private int _arenaBonus;
+    private bool _paid, _closed;
+
+    internal void OnDeath(int current)
+    {
+        if (_paid) _closed = true; // do not recapture an arena kill in the following frame
+        else _arenaBonus = Math.Max(0, current - Balance);
+    }
+
+    internal void OnRoundEnd(int current)
+    {
+        if (_closed) return;
+        Balance = Math.Max(0, current - _arenaBonus);
+        _paid = true;
+    }
+}
+
+// Only an explicit TerminateRound request can need a point. Both scores must still match.
+internal sealed class RoundCredit(int winner, int reason, int round, int t, int ct)
+{
+    internal int Winner => winner;
+    private bool _confirmed, _consumed;
+    internal bool Confirm(int team, int cause) =>
+        _confirmed = team == winner && cause == reason && winner is 2 or 3;
+
+    internal bool TrySettle(int currentRound, int currentT, int currentCt)
+    {
+        if (!_confirmed || _consumed) return false;
+        _consumed = true;
+        return currentRound == round && t == currentT && ct == currentCt;
+    }
 }
 
 // Round events and damage callbacks can run between two duel updates.
@@ -164,6 +211,7 @@ internal sealed class RoundWindow
         _protected.Clear();
     }
     internal void Protect(uint pawn) => _protected.Add(pawn);
+    internal bool AnyProtected => _protected.Count != 0;
     internal bool Protected(uint pawn) => _protected.Contains(pawn);
 }
 

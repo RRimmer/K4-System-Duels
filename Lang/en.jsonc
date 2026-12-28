@@ -99,6 +99,7 @@
   "setup.xp": "Experience",
   "setup.noXp": "No XP",
   "setup.minPlayersXp": "Only “No XP” is available. {0} of {1} required players are online.",
+  "setup.roundClock": "Round clock (min. 30 s)",
   "setup.seconds": "{0} seconds",
   "setup.with": "vs {0}",
   "setup.knifeHelp": "Knife supports Classic and 1 HP",

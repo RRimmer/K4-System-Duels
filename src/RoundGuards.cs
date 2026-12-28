@@ -12,41 +12,58 @@ public sealed partial class Plugin
     private BaseMemoryFunction? _winCheck;
     private bool _terminationHooked, _teamCheckOnly;
     private bool _loggedScoreGuard, _loggedBlockedEnd;
-    private Action<EventRoundEnd>? _liveEnd;
+    private RoundCredit? _pendingCredit;
 
-    private void EndLiveTimeout(int? team)
+    private static (CCSTeam? T, CCSTeam? CT) PlayingTeams()
     {
-        if (Rules is not { WarmupPeriod: false, GameRestart: false, LoadingRoundBackupData: false, RoundWinStatus: 0 } rules) return;
+        CCSTeam? t = null, ct = null;
+        foreach (var team in Utilities.FindAllEntitiesByDesignerName<CCSTeam>("cs_team_manager"))
+        {
+            if (!team.IsValid) continue;
+            if (team.TeamNum == 2) t = team;
+            if (team.TeamNum == 3) ct = team;
+        }
+        return (t, ct);
+    }
+
+    private void EndRoundWithCredit(int? team)
+    {
+        if (_ended || Rules is not { WarmupPeriod: false, GameRestart: false, LoadingRoundBackupData: false, RoundWinStatus: 0 } rules) return;
         var reason = team switch
         {
             2 => RoundEndReason.TerroristsWin,
             3 => RoundEndReason.CTsWin,
             _ => RoundEndReason.RoundDraw
         };
-        if (team != null)
-        {
-            // Direct TerminateRound may skip the regular elimination score update.
-            // Only fill a missing point after the engine confirms this exact result.
-            var teams = Utilities.FindAllEntitiesByDesignerName<CCSTeam>("cs_team_manager")
-                .Where(t => t.TeamNum is 2 or 3).Select(t => (Team: t, Before: t.Score)).ToArray();
-            var round = rules.RoundStartCount;
-            _liveEnd = e =>
-            {
-                if (e.Winner != team || e.Reason != (int)reason || teams.Length != 2) return;
-                Server.NextFrame(() =>
-                {
-                    if (!_ended || Rules is not { WarmupPeriod: false, GameRestart: false, LoadingRoundBackupData: false } current ||
-                        current.RoundStartCount != round || current.SwitchingTeamsAtRoundReset ||
-                        teams.Any(t => !t.Team.IsValid || t.Team.Score != t.Before)) return;
-                    var winner = teams.FirstOrDefault(t => t.Team.TeamNum == team).Team;
-                    if (winner == null) return;
-                    winner.Score++;
-                    Utilities.SetStateChanged(winner, "CTeam", "m_iScore");
-                });
-            };
-        }
+        // TerminateRound may announce a winner without crediting the team.
+        if (team is 2 or 3 && PlayingTeams() is ({ } t, { } ct))
+            _pendingCredit = new RoundCredit(team.Value, (int)reason, rules.RoundStartCount, t.Score, ct.Score);
         try { rules.TerminateRound(RestartDelay, reason); }
-        finally { if (rules.RoundWinStatus == 0) _liveEnd = null; }
+        finally
+        {
+            // An unconfirmed, vetoed call must never be applied to a later natural win.
+            if (!_ended && rules.RoundWinStatus == 0) _pendingCredit = null;
+        }
+    }
+
+    private void ConfirmRoundCredit(EventRoundEnd e)
+    {
+        if (_pendingCredit is not { } credit) return;
+        if (!credit.Confirm(e.Winner, e.Reason)) { _pendingCredit = null; return; }
+        Server.NextFrame(() =>
+        {
+            if (_pendingCredit != credit) return; // restart, map change or unload
+            _pendingCredit = null;
+            if (!_ended || Rules is not { WarmupPeriod: false, GameRestart: false,
+                LoadingRoundBackupData: false, SwitchingTeamsAtRoundReset: false } current) return;
+            var (t, ct) = PlayingTeams();
+            if (t == null || ct == null || !credit.TrySettle(current.RoundStartCount, t.Score, ct.Score)) return;
+            var winner = credit.Winner == 2 ? t : ct;
+            winner.Score++;
+            Utilities.SetStateChanged(winner, "CTeam", "m_iScore");
+            Logger.LogInformation("K4 Duels: добавлено пропущенное очко команды {Team}, T {T}, CT {CT}",
+                credit.Winner, t.Score, ct.Score);
+        });
     }
 
     // Linux has a separate team elimination test. Windows inlines it into CheckWinConditions.
@@ -74,10 +91,17 @@ public sealed partial class Plugin
 
     private void UnhookRoundGuards()
     {
-        _winCheck?.Unhook(PreventArenaScore, HookMode.Pre);
+        if (_winCheck != null) Unhook(_winCheck, PreventArenaScore);
         _winCheck = null;
-        if (_terminationHooked) Termination.Unhook(PreventPrematureWin, HookMode.Pre);
+        if (_terminationHooked) Unhook(Termination, PreventPrematureWin);
         _terminationHooked = false;
+    }
+
+    // CSS does not forget the callback of a removed hook. It would keep the whole old plugin in memory after a reload.
+    private static void Unhook(BaseMemoryFunction function, Func<DynamicHook, HookResult> handler)
+    {
+        function.Unhook(handler, HookMode.Pre);
+        FunctionReference.Remove(FunctionReference.Create(handler).Identifier);
     }
 
     private void HookScoreGuard()

@@ -31,15 +31,19 @@ public sealed partial class Plugin
         return hit.Handle == IntPtr.Zero || hit.Index == 0 || hit.DesignerName is "worldspawn" or "func_wall" or "func_brush";
     }
 
+    private bool NoDuel => _matches.Count == 0 && _parked.Count == 0;
     private bool Temporary(CCSPlayerController? p) => p is { IsValid: true } &&
         (_parked.ContainsKey(p.Slot) || MatchOf(p.Slot)?.Find(p.Slot)?.Temporary == true);
     private HookResult Shot(EventWeaponFire e, GameEventInfo _)
     {
+        string weapon = e.Weapon;
+        bool knife = weapon.Contains("knife", StringComparison.OrdinalIgnoreCase) || weapon.Contains("bayonet", StringComparison.OrdinalIgnoreCase);
+        if (!knife && NoDuel && _hits.Count == 0) return HookResult.Continue; // almost every shot
         var p = e.Userid;
         if (Temporary(p)) { e.Set("userid", -1); return HookResult.Continue; }
         if (!Human(p) || MatchOf(p!.Slot) != null || _ended) return HookResult.Continue;
         int slot = p!.Slot;
-        if (!e.Weapon.Contains("knife", StringComparison.OrdinalIgnoreCase) && !e.Weapon.Contains("bayonet", StringComparison.OrdinalIgnoreCase))
+        if (!knife)
         {
             _hits.Remove(slot); return HookResult.Continue;
         }
@@ -88,13 +92,14 @@ public sealed partial class Plugin
         Utilities.SetStateChanged(pawn, "CBaseEntity", "m_fFlags");
     }
 
-    private static void Extend(Match m)
+    private static void EnsureFightTime(Match m, double countdown)
     {
         var proxy = Proxy ?? throw new InvalidOperationException("No game rules proxy");
         var g = proxy.GameRules!;
-        int extra = Flow.ExtraSeconds(g.RoundStartTime + g.RoundTime - Server.CurrentTime);
+        if (g.WarmupPeriod || g.GameRestart || g.RoundWinStatus != 0) return;
+        int extra = Flow.ExtraSeconds(g.RoundStartTime + g.RoundTime - Now, countdown);
         if (extra == 0) return;
-        m.PreviousClock = g.RoundTime;
+        if (m.PreviousClock == null || g.RoundTime != m.ExtendedClock) m.PreviousClock = g.RoundTime;
         m.ExtendedClock = g.RoundTime += extra;
         Utilities.SetStateChanged(proxy, "CCSGameRulesProxy", "m_pGameRules");
     }
@@ -116,7 +121,7 @@ public sealed partial class Plugin
                 ObserveMapPlayers();
                 foreach (var x in m.Sides)
                     x.BeforeDuel = Loadout.Capture(x.Player?.PlayerPawn.Value ?? throw new InvalidOperationException("Missing live pawn"));
-                if (Rules?.WarmupPeriod != true) Extend(m);
+                EnsureFightTime(m, Math.Max(0, m.Flow.Until - Now));
             }
             else
             {
@@ -132,6 +137,7 @@ public sealed partial class Plugin
                     x.Temporary = true;
                     if (x.Original == 1) p.ChangeTeam((CsTeam)x.Team);
                     if (!Alive(p)) p.Respawn();
+                    if (x.Original is 2 or 3) RestoreMoney(x, p);
                 }
                 if (Alive(p) && p.TeamNum == x.Team)
                 {
@@ -148,7 +154,8 @@ public sealed partial class Plugin
 
     private static void CaptureStats(Member x, CCSPlayerController p)
     {
-        x.Money = p.InGameMoneyServices?.Account ?? 0; x.Score = p.Score;
+        x.Cash = new ArenaCash(p.InGameMoneyServices?.Account ?? 0);
+        x.Score = p.Score;
         if (p.ActionTrackingServices?.MatchStats is { } stats)
         {
             x.Kills = stats.Kills; x.Deaths = stats.Deaths; x.Damage = stats.Damage; x.Headshots = stats.HeadShotKills;
@@ -175,6 +182,7 @@ public sealed partial class Plugin
         {
             // A new round will replace the pawn. Avoid a technical death during the break.
             _parked[p.Slot] = x;
+            WatchParked();
             Freeze(x, true);
             StripArenaGear(p);
         }
@@ -188,13 +196,27 @@ public sealed partial class Plugin
         RestoreStats(x, p);
     }
 
+    private static void CaptureRoundAward(Match match, bool arenaDeath = false)
+    {
+        foreach (var member in match.Sides)
+        {
+            if (member.Original is not (2 or 3) || member.Player is not { InGameMoneyServices: { } money } p ||
+                p.PlayerPawn.Raw != member.PawnHandle) continue;
+            if (arenaDeath) member.Cash.OnDeath(money.Account);
+            else member.Cash.OnRoundEnd(money.Account);
+        }
+    }
+
+    private static void RestoreMoney(Member x, CCSPlayerController p)
+    {
+        if (p.InGameMoneyServices is not { } money || money.Account == x.Cash.Balance) return;
+        money.Account = x.Cash.Balance;
+        Utilities.SetStateChanged(p, "CCSPlayerController", "m_pInGameMoneyServices");
+    }
+
     private static void RestoreStats(Member x, CCSPlayerController p)
     {
-        if (p.InGameMoneyServices is { } money)
-        {
-            money.Account = x.Money;
-            Utilities.SetStateChanged(p, "CCSPlayerController", "m_pInGameMoneyServices");
-        }
+        RestoreMoney(x, p);
         if (p.ActionTrackingServices?.MatchStats is { } stats)
         {
             stats.Kills = x.Kills; stats.Deaths = x.Deaths; stats.Damage = x.Damage; stats.HeadShotKills = x.Headshots;
@@ -214,7 +236,12 @@ public sealed partial class Plugin
             m.Issued.Add(new CHandle<CBasePlayerWeapon>(weapon.EntityHandle.Raw));
         }
         var member = m.Find(p.Slot)!;
-        if (!m.Flow.Live) p.RemoveAllItemsOnNextRoundReset = true;
+        if (!m.Flow.Live)
+        {
+            p.RemoveAllItemsOnNextRoundReset = true;
+            // Undo any cash granted by the temporary respawn before the round pays out.
+            if (member.Original is 2 or 3) RestoreMoney(member, p);
+        }
         member.GearChanged = true;
         p.RemoveWeapons();
         bool armor = o.Gear is Kit.Full or Kit.Helmet or Kit.Vest;
@@ -308,9 +335,25 @@ public sealed partial class Plugin
         m.Equipped = true;
         if (m.Flow.Begin(Now))
         {
+            if (m.Flow.Live) EnsureFightTime(m, 0);
             foreach (var x in m.Sides) Freeze(x, false);
             AnnounceStart(m);
             DrawMatch(m);
+        }
+        if (m.Flow.IsRoundFight)
+        {
+            // Normally CS2 ends a defuse map with TargetSaved. Only supply a
+            // fallback if the engine did not finish after the actual round clock ran out.
+            if (!_ended && !m.TimeoutRequested && Rules is { RoundWinStatus: 0, GamePaused: false,
+                GameRestart: false, LoadingRoundBackupData: false, TargetBombed: false, BombDefused: false } rules &&
+                TimeExpired(rules) && Now >= rules.RoundStartTime + rules.RoundTime + .25)
+            {
+                m.TimeoutRequested = true;
+                if (!Enabled("mp_ignore_round_win_conditions"))
+                    EndRoundWithCredit(3);
+                if (!_ended && rules.RoundWinStatus == 0) Finish(m, null, L("chat.interrupted"));
+            }
+            return _matches.Contains(m);
         }
         if (m.Flow.Stage == Stage.Fighting && Now >= m.Flow.Until)
         {
@@ -320,8 +363,8 @@ public sealed partial class Plugin
                 > 0 => m.A, < 0 => m.B, _ => null
             };
             bool scored = m.Flow.ScoreTimeout(a == b);
-            Finish(m, winner, L("chat.timeout"), scored, expiredWithoutResult: !scored);
-            if (m.Flow.Live && !_ended) EndLiveTimeout(winner?.Team);
+            Finish(m, winner, L("chat.timeout"), scored, expiredWithoutResult: !scored, timeout: true);
+            if (m.Flow.Live && !_ended) EndRoundWithCredit(winner?.Team);
             return false;
         }
         return true;
@@ -330,9 +373,17 @@ public sealed partial class Plugin
     // Separate damage and flash effects, but keep the fighters visible to observers.
     private Match? Isolated(int slot) => MatchOf(slot) is { Flow.Live: false, Flow.Committed: true } m ? m : null;
 
+    // CSS calls this listener every tick, also when there is nothing to do: have it only while somebody is parked.
+    private bool _transmits;
+    private void WatchParked()
+    {
+        if (_transmits == (_parked.Count > 0)) return;
+        _transmits = !_transmits;
+        if (_transmits) RegisterListener<Listeners.CheckTransmit>(Transmit);
+        else RemoveListener<Listeners.CheckTransmit>(Transmit);
+    }
     private void Transmit(CCheckTransmitInfoList list)
     {
-        if (_parked.Count == 0) return;
         foreach (var member in _parked.Values)
         {
             if (member.Player?.PlayerPawn.Value is not { IsValid: true } pawn || pawn.EntityHandle.Raw != member.PawnHandle) continue;
@@ -355,7 +406,7 @@ public sealed partial class Plugin
 
     private HookResult Damage(CCSPlayerPawn victim, CTakeDamageInfo info)
     {
-        if (_round.Protected(victim.EntityHandle.Raw)) return HookResult.Handled;
+        if (_round.AnyProtected && _round.Protected(victim.EntityHandle.Raw)) return HookResult.Handled;
         if (_cleaning || _matches.Count == 0 && !_protectedBreak) return HookResult.Continue;
         var from = info.Attacker.Value;
         var victimSlot = victim.Controller.Value?.As<CCSPlayerController>().Slot;
@@ -368,7 +419,8 @@ public sealed partial class Plugin
         if (source?.Flow.Stage == Stage.Invite) source = null;
         if (dest != source) return HookResult.Handled;
         if (dest is not { } m) return HookResult.Continue;
-        if (m.Victim != null || m.Flow.Stage != Stage.Fighting || Now >= m.Flow.Until)
+        if (m.Victim != null || m.Flow.Stage != Stage.Fighting || Now >= m.Flow.Until ||
+            m.Flow.IsRoundFight && Rules is { } rules && (rules.RoundWinStatus != 0 || TimeExpired(rules)))
             return HookResult.Handled;
         var pawn = from!.As<CCSPlayerPawn>();
         if (info.Inflictor.Value?.Index == from.Index && pawn.WeaponServices?.ActiveWeapon.Value is { } held &&
@@ -397,7 +449,12 @@ public sealed partial class Plugin
         _hits.Remove(p.Slot);
         if (_silent.Contains(p.Slot)) return LocalDeath(e, info);
         if (MatchOf(p.Slot) is not { } m || m.Find(p.Slot) is not { } dead || m.Preparing) return HookResult.Continue;
-        if (m.Flow.Stage == Stage.Fighting) { m.Victim ??= dead; m.KilledAt ??= Now; }
+        if (m.Flow.Stage == Stage.Fighting)
+        {
+            if (!m.Flow.Live && m.Victim == null) CaptureRoundAward(m, arenaDeath: true);
+            m.Victim ??= dead;
+            m.KilledAt ??= Now;
+        }
         else if (!m.Flow.Committed) Finish(m, null, L("chat.death"));
         bool isolated = m.Flow.Committed && !m.Flow.Live;
         return isolated ? LocalDeath(e, info) : HookResult.Continue;

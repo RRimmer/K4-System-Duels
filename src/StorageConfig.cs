@@ -29,15 +29,10 @@ internal sealed class StorageConfig
         Converters = { new ArenaListConverter() }, WriteIndented = true,
         ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true, PropertyNameCaseInsensitive = true
     };
-    internal static T Read<T>(string dir, string name, bool create = false) where T : new()
+    internal static T Read<T>(string dir, string name) where T : new()
     {
         var path = Path.Combine(dir, name);
-        if (!File.Exists(path))
-        {
-            var defaults = new T();
-            if (create) AtomicFile(path, defaults);
-            return defaults;
-        }
+        if (!File.Exists(path)) return new T();
         return JsonSerializer.Deserialize<T>(File.ReadAllText(path), Json) ?? throw new InvalidDataException(name);
     }
 

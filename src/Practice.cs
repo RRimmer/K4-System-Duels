@@ -14,7 +14,7 @@ public sealed partial class Plugin
 
     private bool SoloCreator(CCSPlayerController player) =>
         Human(player) && Flow.CanPractice(Creator(player),
-            Utilities.GetPlayers().Any(c => !c.IsBot && !c.IsHLTV && c.Slot != player.Slot));
+            Players().Any(c => !c.IsBot && !c.IsHLTV && c.Slot != player.Slot));
 
     private void Practice(CCSPlayerController? player, CommandInfo _)
     {

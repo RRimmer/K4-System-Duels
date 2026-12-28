@@ -162,7 +162,7 @@ public sealed partial class Plugin
         _drafts.Remove(p.Slot);
         Tell(p, L("arena.saved", name));
         var owner = p.SteamID;
-        AddTimer(.2f, () =>
+        Delay(.2f, () =>
         {
             if (Human(p) && p.SteamID == owner && MatchOf(p.Slot) == null)
                 AdminList(p, Array.IndexOf(Arenas, a) / 6, L("arena.saved", name));

@@ -84,9 +84,12 @@ try
     var lastPair = new Flow(true, 0);
     Check(lastPair.TimeoutResult("CT", 2, 1, 100) < 0 && lastPair.TimeoutResult("CT", 3, 100, 1) > 0 &&
           lastPair.TimeoutResult("CT", 3, 20, 20) > 0, "CT wins live timeout regardless of side order or health");
-    Check(lastPair.TimeoutResult("HP", 2, 1, 2) > 0 && lastPair.TimeoutResult("HP", 3, 2, 1) < 0 &&
-          lastPair.TimeoutResult("HP", 3, 1, 1) == 0 && lastPair.TimeoutResult("DRAW", 3, 2, 1) == 0,
-          "Lower HP wins in HP mode, tied HP draws, Draw always draws");
+    Check(lastPair.TimeoutResult("HP", 2, 1, 2) < 0 && lastPair.TimeoutResult("DRAW", 3, 1, 1) > 0,
+          "Legacy practice policies do not override the live CT timeout");
+    var training = new Flow(true, 0, true);
+    Check(training.TimeoutResult("HP", 2, 1, 2) > 0 && training.TimeoutResult("HP", 3, 2, 1) < 0 &&
+          training.TimeoutResult("HP", 3, 1, 1) == 0 && training.TimeoutResult("DRAW", 3, 2, 1) == 0,
+          "Bot practice keeps HP and draw policies");
     var deadPair = new Flow(false, 0);
     Check(new[] { "CT", "HP", "DRAW" }.All(policy => deadPair.TimeoutResult(policy, 2, 85, 10) > 0 &&
           deadPair.TimeoutResult(policy, 3, 50, 50) == 0) && !deadPair.ScoreTimeout(true),
@@ -128,7 +131,7 @@ try
         File.Exists(Path.Combine(root, "Content-addonmanager/panorama/images/custom_game/k4_duels", name + "_png.vtex"))), "Six source arena images and texture definitions");
     if (compiled) Check(Arena.Files.All(name => File.Exists(Path.Combine(root, "Game-addonmanager/panorama/images/custom_game/k4_duels", name + "_png.vtex_c"))), "Six compiled arena images");
     var version = XDocument.Load(Path.Combine(root, "src/K4-System-Duels.csproj")).Descendants("Version").Single().Value;
-    Check(version == "0.1.0" && File.ReadAllText(Path.Combine(root,"CHANGELOG.md")).Contains("## 0.1.0"), "Version and changelog");
+    Check(version == "0.1.1" && File.ReadAllText(Path.Combine(root,"CHANGELOG.md")).Contains("## " + version), "Version and changelog");
     Check(!new Flow(false, 0, true).Rated(true), "Practice stays unranked");
     Check(Flow.CanInvite(1,1,false,false,false) && Flow.Teams(1) == (2,3), "Two spectators are assigned opposite spawns");
     Check(Flow.CanInvite(1,2,false,false,false) && Flow.Teams(2) == (3,2) &&
@@ -145,6 +148,8 @@ try
     Check(match.ElapsedMs(6) == 0 && match.ElapsedMs(8.5) == 2375 && match.ElapsedMs(36.2) == 30000,
         "Duration measured from actual fight start, excluding countdown and late timeout poll");
     TestRoundBreak();
+    TestRoundClock();
+    TestRoundCredit();
     TestArenaIsolation();
     var delay = new RestartWindow(7);
     Check(delay.Extended == 37 && delay.Original == 7 && delay.Deadline(12,null) == null, "7 plus 30, no clock edits while the main round is active");
@@ -192,6 +197,78 @@ finally
         Directory.Delete(temp, true);
 }
 
+void TestRoundClock()
+{
+    Flow Start(bool live, bool bot = false)
+    {
+        var f = new Flow(live, 0, bot);
+        if (!f.Next(Stage.Invite, false, 1) || !f.Next(Stage.Configure, true, 2) ||
+            !f.Next(Stage.Review, false, 3) || !f.Begin(6.125)) throw new Exception("Test setup failed");
+        return f;
+    }
+    var live = Start(true);
+    var isolated = Start(false);
+    var training = Start(true, true);
+    Check(live.IsRoundFight && live.Until > 180 && live.SecondsLeft(36.125) == 0 &&
+          live.ElapsedMs(87.5) == 81375, "Live PvP has no local timeout and records the actual duration past 30s");
+    Check(new[] { isolated, training }.All(f => !f.IsRoundFight && f.Until == 36.125 &&
+          f.SecondsLeft(6.125) == 30 && f.ElapsedMs(90) == 30000), "Menu duels and bot practice still last 30s");
+    Check(!live.HoldsRestart(true) && !training.HoldsRestart(true) && isolated.HoldsRestart(true) &&
+          !isolated.HoldsRestart(false), "A parallel live duel cannot keep another arena's restart extension");
+    Check(live.RoundTimeout(12, false, false) && live.RoundTimeout(8, false, true) &&
+          !live.RoundTimeout(12, true, true) && !live.RoundTimeout(7, false, true) &&
+          !live.RoundTimeout(16, false, true) && !isolated.RoundTimeout(12, false, true),
+          "Native TargetSaved and fallback CT timeout settle the live fight without overriding kills or other objectives");
+    Check(live.ReturnGear(true, -1, true) && live.ReturnGear(true, 1, true) &&
+          live.ProtectSurvivors(true, true, false) && live.ProtectSurvivors(false, true, false) &&
+          !isolated.ReturnGear(true, 1, true) && !isolated.ProtectSurvivors(true, true, false),
+          "Both timeout survivors get gear and damage protection, even the losing T, without granting arena gear");
+    Check(Flow.ExtraSeconds(30) == 0 && Flow.ExtraSeconds(10) == 20 && Flow.ExtraSeconds(71) == 0,
+          "At actual unfreeze, a 10s clock becomes 30s and a long clock stays unchanged");
+    foreach (var left in new[] { .125, 1.0, 10, 29.99, 30, 32, 33, 33.25, 45, 80, 135 })
+    {
+        double remaining = left + Flow.ExtraSeconds(left, Flow.Start) - Flow.Start - .078125;
+        double actual = remaining + Flow.ExtraSeconds(remaining);
+        Check(actual >= 30 && (left < 33.078125 ? actual < 31 : actual == remaining),
+              $"At least 30 seconds from the first unlocked shot, {left}s remaining at confirmation");
+    }
+}
+
+void TestRoundCredit()
+{
+    var paid = new ArenaCash(2000);
+    paid.OnRoundEnd(2000);
+    paid.OnRoundEnd(4400);
+    Check(paid.Balance == 4400, "Round award survives arena cleanup even when paid after round_end");
+    var killed = new ArenaCash(1250);
+    killed.OnDeath(1550);
+    killed.OnRoundEnd(3950);
+    killed.OnRoundEnd(3950);
+    Check(killed.Balance == 3650, "Same-tick arena kill bonus is excluded and the round award is retained once");
+    paid.OnDeath(4700);
+    paid.OnRoundEnd(4700);
+    Check(paid.Balance == 4400, "Arena kill after a round payout cannot change the saved balance");
+    // One remaining temporary CT in an arena while the last real CT dies at 5:8.
+    int winner = Flow.MainWinner(true, true, false, false);
+    var credit = new RoundCredit(winner, 9, 14, 8, 5);
+    int score = 8;
+    if (credit.Confirm(2, 9) && credit.TrySettle(14, score, 5)) score++;
+    Check(winner == 2 && score == 9 && !credit.TrySettle(14, 8, 5), "5:8 becomes 5:9 exactly once after confirmed T elimination win");
+    var ct = new RoundCredit(3, 8, 14, 8, 5);
+    Check(ct.Confirm(3, 8) && ct.TrySettle(14, 8, 5), "A missing CT point is repaired symmetrically");
+    foreach (var (team, reason, round, t, c) in new[] { (3,8,14,8,6), (3,8,14,9,5), (3,8,15,8,5),
+                                                         (2,9,14,8,5), (3,12,14,8,5), (0,10,14,8,5) })
+    {
+        var pending = new RoundCredit(3, 8, 14, 8, 5);
+        pending.Confirm(team, reason);
+        Check(!pending.TrySettle(round, t, c), $"Respect engine score, round and exact result ({team}/{reason}/{round}/{t}:{c})");
+    }
+    Check(!new RoundCredit(3, 8, 14, 8, 5).TrySettle(14, 8, 5), "No point after a vetoed request");
+    Check(Flow.MainWinner(true, false, true, true) == 0 && Flow.MainWinner(true, true, false, true) == 2 &&
+          Flow.MainWinner(true, false, false, true) == 2 && Flow.MainWinner(true, false, false, false) == 0,
+          "C4 still requires a defuse while a CT survives, even if all Ts have died");
+}
+
 void TestRoundBreak()
 {
     var window = new RoundWindow();
@@ -202,8 +279,8 @@ void TestRoundBreak()
     window.Reset();
     Check(!window.Protected(0x101) && !window.Protected(0x102), "The next round removes protection for both players");
 
-    Check(Flow.ExtraSeconds(34) == 0 && Flow.ExtraSeconds(45) == 0 && Flow.ExtraSeconds(1.25f) == 33,
-        "A late live 1v1 gets time for the countdown and fight, with enough time left the clock is unchanged");
+    Check(Flow.ExtraSeconds(33, Flow.Start) == 0 && Flow.ExtraSeconds(45, Flow.Start) == 0 &&
+          Flow.ExtraSeconds(1.25, Flow.Start) == 32, "Reserve the countdown only while it is still pending");
     foreach (bool live in new[] { false, true })
     {
         var duel = new Flow(live, 0);
@@ -217,7 +294,7 @@ void TestRoundBreak()
               "A restart or surrender cancels even a confirmed fight");
         Check(duel.ScoreTimeout(true) == live && duel.Rated(duel.ScoreTimeout(true)) == live &&
               duel.ReturnGear(duel.ScoreTimeout(true), 0) == live && duel.Xp == 100,
-              "Equal HP only counts as a draw and restores the original gear for a live challenge");
+              "At equal HP only a live challenge can have a scored timeout");
         Check(duel.ScoreTimeout(false) && duel.Rated(duel.ScoreTimeout(false)),
               "Different HP still decides the duel in both cases");
     }
@@ -351,11 +428,15 @@ void TestLanguage(string temp, XDocument xml)
     File.WriteAllText(Path.Combine(dir,"Lang","en.jsonc"), ConfigFiles.Resource("en.jsonc"));
     Check(Language.Load(plugin,"custom",warnings.Add,dir).Get("menu.title") == "Custom" &&
         Language.Load(plugin,"en",warnings.Add,dir).Get("menu.title") == "New", "Plugin Lang imports missing translations only");
+    Check(Language.Load(plugin,"en",warnings.Add,dir).Get("setup.roundClock") == "Round clock (min. 30 s)",
+          "An old custom English file receives the new label from embedded defaults");
     var ru = Language.Load(dir,"ru",warnings.Add);
     var en = Language.Load(dir,"en",warnings.Add);
     var a = StorageConfig.Read<Dictionary<string,string>>(dir,"Lang/ru.jsonc");
     var b = StorageConfig.Read<Dictionary<string,string>>(dir,"Lang/en.jsonc");
     Check(warnings.Count == 0 && a.Count >= 200 && a.Keys.ToHashSet().SetEquals(b.Keys), "Both language packs complete, placeholders valid");
+    Check(ru.Get("setup.roundClock") == "До конца раунда (мин. 30 с)" &&
+          en.Get("setup.roundClock") == "Round clock (min. 30 s)", "Live review shows the round clock in both languages");
     Check(ru.Get("setup.minPlayersXp", 3, 4).Contains("3 из 4") && en.Get("setup.minPlayersXp", 3, 4).Contains("3 of 4"),
           "Both setup translations show current and required player counts");
     Check(ru.Get("setup.noXp") == "Без опыта" && en.Get("setup.noXp") == "No XP" &&
@@ -509,7 +590,7 @@ void RunSuite(string dir, StorageConfig config)
     Check(db.Initialize().Matches.Count == 13, "Idempotent replay without duplicate legacy history");
     long stamp = DuelHistory.NowMs;
     var record = new DuelRecord("fight", stamp, id + 1, id + 2, "Игрок 1", "Игрок 2", "de_dust2", "Импульс",
-        new(1, Kit.Helmet, Mode.NoScope), 3200, 100, true, -1, false);
+        new(1, Kit.Helmet, Mode.NoScope), 81375, 100, true, -1, false);
     for (int n = 0; n < 129; n++) q.Match(record with { Id = "game" + n, RecordedAt = stamp - n });
     q.Match(record with { Id = "expired", RecordedAt = DuelHistory.Cutoff(stamp, 8) });
     q.Match(record with { Id = "older", RecordedAt = DuelHistory.Cutoff(stamp, 2), Outcome = null, Live = false });

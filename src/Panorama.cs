@@ -70,12 +70,19 @@ public sealed partial class Plugin
     private void Paint(CCSPlayerController p, Screen v)
     {
         var hud = Hud();
+        string? last = null;
+        bool shown = false;
         foreach (var (group, id, key) in Language.Labels)
-            if (v.Styles.Contains((group, "on"))) v.Text[id] = L(key);
+        {
+            // The labels of a group stand together, so look up each group only once.
+            if (group != last) shown = v.Styles.Contains((last = group, "on"));
+            if (shown) v.Text[id] = L(key);
+        }
         int slot = p.Slot;
         var old = _views.GetValueOrDefault(slot);
         if (_seen.TryGetValue(slot, out var cache))
-            foreach (var item in cache.Except(v.Styles)) hud.SetHasClassForPlayer(p, "kd-" + item.Id, item.Class, false);
+            foreach (var item in cache)
+                if (!v.Styles.Contains(item)) hud.SetHasClassForPlayer(p, "kd-" + item.Id, item.Class, false);
         foreach (var (id, value) in v.Text)
             if (old == null || old.Text.GetValueOrDefault(id) != value) hud.SetDialogVariableStringForPlayer(p, "kd-" + id, "v", value);
         foreach (var item in v.Styles)
@@ -89,7 +96,7 @@ public sealed partial class Plugin
         else if (old?.Capture != true || !hud.IsInputCaptureEnabled(p))
         {
             // A chat command, the layout and the cursor must be delivered on separate frames.
-            AddTimer(.2f, () =>
+            Delay(.2f, () =>
             {
                 if (_hud == hud && hud.IsValid && Human(p) && p.SteamID == v.Owner &&
                     _views.TryGetValue(slot, out var current) && current.Capture && current.Owner == v.Owner)
@@ -269,14 +276,14 @@ public sealed partial class Plugin
     private void Leaderboard(CCSPlayerController p, int page)
     {
         var v = Window(p, L("menu.top"));
-        var lines = _profiles.Values.Where(d => d.Wins + d.Losses > 0).OrderByDescending(d => d.Wins).ThenBy(d => d.Losses)
-            .Select((d, i) => ($"{i + 1}.  {d.Name}", L("menu.winCount", d.Wins))).ToArray();
-        if (lines.Length == 0) v.Show("note", L("menu.empty"));
-        page = Math.Clamp(page, 0, Math.Max(0, (lines.Length - 1) / 5));
+        var ranked = _profiles.Values.Where(d => d.Wins + d.Losses > 0).ToArray();
+        if (ranked.Length == 0) v.Show("note", L("menu.empty"));
+        page = Math.Clamp(page, 0, Math.Max(0, (ranked.Length - 1) / 5));
         int i = 0;
-        foreach (var (name, detail) in lines.Skip(page * 5).Take(5))
-            v.Row(i++, name, detail);
-        v.Paging(page, (lines.Length + 4) / 5, newPage => Leaderboard(p, newPage));
+        // Skip and Take right behind the sorting: .NET then sorts only the part that this page needs.
+        foreach (var d in ranked.OrderByDescending(d => d.Wins).ThenBy(d => d.Losses).Skip(page * 5).Take(5))
+            v.Row(i++, $"{page * 5 + i}.  {d.Name}", L("menu.winCount", d.Wins));
+        v.Paging(page, (ranked.Length + 4) / 5, newPage => Leaderboard(p, newPage));
         v.Button("back", L("menu.back"), () => Home(p));
         Paint(p, v);
     }
@@ -394,9 +401,11 @@ public sealed partial class Plugin
             if (m.Flow.Committed)
             {
                 var context = $"{m.Arena.Name}   /   {L("weapon." + m.Terms.Weapon)}   /   {L("mode." + (int)m.Terms.Mode)}";
-                if (phase == Stage.Countdown || left == Flow.Fight)
-                    Countdown(p, phase == Stage.Countdown ? Math.Clamp(left, 1, Flow.Start) : 0, context, m.Flow.Until);
-                else Overlay(p, $"{m.A.Name}    •    0:{left:00}    •    {m.B.Name}", context, m.Flow.Until + 1);
+                if (phase == Stage.Countdown)
+                    Countdown(p, Math.Clamp(left, 1, Flow.Start), context, m.Flow.Until);
+                else if (changed)
+                    Countdown(p, 0, context, Now);
+                else if (!m.Flow.UsesRoundClock) Overlay(p, $"{m.A.Name}    •    0:{left:00}    •    {m.B.Name}", context, m.Flow.Until + 1);
                 continue;
             }
             bool mine = x == m.A;
@@ -449,7 +458,7 @@ public sealed partial class Plugin
                 v.Row(0, L("setup.weapon"), L("weapon." + o.Weapon));
                 v.Row(1, L("setup.kit"), L("kit." + (int)o.Gear));
                 v.Row(2, L("setup.mode"), L("mode." + (int)o.Mode));
-                v.Row(3, L("setup.duration"), L("setup.seconds", Flow.Fight));
+                v.Row(3, L("setup.duration"), m.Flow.UsesRoundClock ? L("setup.roundClock") : L("setup.seconds", Flow.Fight));
                 v.Row(4, L("setup.xp"), m.Flow.Xp == 0 ? L("setup.noXp") : $"{m.Flow.Xp} XP");
                 if (preview) v.Show("note", L("duel.botConfirm"));
                 else v.Button("fight", L("menu.accept"), () => Advance(m, p, Stage.Review));

@@ -10,6 +10,8 @@ public sealed partial class Plugin
 {
     private static readonly PlayerCapability<IPlayerAPI> K4 = new("k4-system:sharedapi-player");
     private double _nextRewards, _nextK4Warning;
+    // Everybody whose PendingXp is not 0. Most of the time nobody waits, and then there is nothing to search.
+    private readonly HashSet<ulong> _payouts = [];
 
     private IPlayerAPI? K4Account(CCSPlayerController player)
     {
@@ -115,6 +117,7 @@ public sealed partial class Plugin
         if (amount <= 0) return true;
         if (side.Player is { } player && TryCredit(player, amount)) return true;
         Data(side.Id, side.Name).AddPendingXp(amount);
+        _payouts.Add(side.Id);
         SavePlayers(side.Id);
         return false;
     }
@@ -161,13 +164,15 @@ public sealed partial class Plugin
     {
         if (Now < _nextRewards) return;
         _nextRewards = Now + .5;
-        if (_queue == null) return;
-        foreach (var player in Utilities.GetPlayers())
+        if (_queue == null || _payouts.Count == 0) return;
+        foreach (var player in Players())
         {
-            if (!Human(player) || !_profiles.TryGetValue(player.SteamID, out var profile) || profile.PendingXp <= 0) continue;
+            if (!_payouts.Contains(player.SteamID) || !Human(player)) continue;
+            var profile = _profiles[player.SteamID];
             int amount = profile.PendingXp;
             if (!TryCredit(player, amount)) continue;
             profile.PendingXp = 0;
+            _payouts.Remove(player.SteamID);
             SavePlayers(player.SteamID);
             Tell(player, L("chat.xpPaid", amount));
         }
@@ -180,8 +185,10 @@ public sealed partial class Plugin
         int count = 0;
         foreach (var (id, profile) in _profiles)
         {
+            if (profile.PendingXp > 0) _payouts.Add(id);
             if (profile.HeldXp <= 0) continue;
             profile.AddPendingXp(profile.HeldXp);
+            _payouts.Add(id);
             profile.HeldXp = 0;
             _queue.Player(id, profile);
             count++;

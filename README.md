@@ -9,12 +9,12 @@
   <a href="https://genesis-cs.space/menuconstructor/menumanager/plugins/"><img src="images/K4-System-Duels.jpg" width="100%" alt="K4-System-Duels for CS2"></a>
 </p>
 
-[English](#english) · [Русский](#русский) · [Installation / Установка](INSTALL.md) · [0.1.0](CHANGELOG.md#010)
+[English](#english) · [Русский](#русский) · [Installation / Установка](INSTALL.md) · [0.1.1](CHANGELOG.md#011)
 
 
 ## English
 
-**K4-System-Duels 0.1.0** by **Rimmer** adds 1v1 arenas to Counter-Strike 2. Dead players and spectators can duel while the round continues. The last two opponents alive can challenge each other with five knife strikes against a wall before the bomb is planted.
+**K4-System-Duels 0.1.1** by **Rimmer** adds 1v1 arenas to Counter-Strike 2. Dead players and spectators can duel while the round continues. The last two opponents alive can challenge each other with five knife strikes against a wall before the bomb is planted.
 
 - Open `!d` to invite a player, check the leaderboard or inspect a past duel. Accept with `!dy` or decline with `!dn`.
 - Pick one of 13 weapons, a loadout and a mode — Classic, Headshots only, 1 HP or No scope. The challenger chooses the terms and the guest confirms them before the countdown.
@@ -23,13 +23,21 @@
 
 This repository contains source code. For a live server use CounterStrikeSharp **1.0.381+**, [K4-System](https://github.com/karola3vax/K4-System) with its shared API and the Duels Panorama addon. The HUD runs independently of PMM. See [installation](INSTALL.md) and [changes](CHANGELOG.md).
 
+### What changed in 0.1.1
+
+Live knife challenges now use the round clock, with at least 30 seconds to fight after the countdown. On bomb maps CT wins on timeout. Both survivors get their gear back and take no damage until the round restarts. Parallel arena fights no longer cost a team its round point or payout. Thanks to **Star** for the performance improvements.
+
+**Upgrading from 0.1.0 SQL?** Use `K4-System-Duels-0.1.1-update.zip`. Keep your configs, database, translations and Workshop addon. [Upgrade instructions](INSTALL.md#upgrade-from-010-sql) · [GitHub releases](https://github.com/RRimmer/K4-System-Duels/releases)
+
 ### Steam Workshop · MultiAddonManager
 
-The addon is already available on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3823363089). Add this line to your MultiAddonManager configuration.
+[The addon is already available on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3823363089). Add this line to your MultiAddonManager configuration.
 
 ```cfg
 mm_extra_addons "3823363089"
 ```
+
+To build your own addon, copy `Content-addonmanager/panorama/` into your addon’s content folder, compile with Workshop Tools, publish and use its ID in MultiAddonManager.
 
 ### Build from source
 
@@ -52,19 +60,27 @@ For a full package on Windows, install CS2 Workshop Tools and run the following 
 
 ## Русский
 
-**K4-System-Duels 0.1.0** от **Rimmer** добавляет арены 1 на 1 в CS2. Погибшие игроки и наблюдатели вызывают соперника через `!d`. Последние два живых противника могут начать дуэль пятью ударами ножа по стене до установки бомбы.
+**K4-System-Duels 0.1.1** от **Rimmer** добавляет арены 1 на 1 в CS2. Погибшие игроки и наблюдатели вызывают соперника через `!d`. Последние два живых противника могут начать дуэль пятью ударами ножа по стене до установки бомбы.
 
 - Игроки выбирают оружие, комплект, режим и ставку опыта K4. Вызов и условия можно подтвердить в меню или командой `!dy`, отказаться — через `!dn`.
 - В истории доступны дата, участники, условия, длительность и результат каждого боя. Личные настройки, рейтинг и арены хранятся в SQLite или MySQL.
 - Создатель отмечает точки на готовой карте через `!dadmin`. Если на сервере нет других людей, можно проверить арену с ботом через `!dbot`.
 
+### Что изменилось в 0.1.1
+
+После вызова ножом последние Т и КТ играют по часам раунда. После отсчёта у них будет минимум 30 секунд боя. На картах с закладкой бомбы при таймауте побеждают КТ. Оба выживших получают своё снаряжение и защиту от урона до следующего раунда. Исправили потерю командного очка и выплаты при параллельной дуэли на арене. Спасибо **Star** за оптимизацию.
+
+**Обновляетесь с 0.1.0 SQL?** Возьмите `K4-System-Duels-0.1.1-update.zip`. Сохраните конфиги, базу, переводы и аддон из Мастерской. [Как обновиться](INSTALL.md#обновление-с-010-sql) · [Релизы на GitHub](https://github.com/RRimmer/K4-System-Duels/releases)
+
 ### Steam Workshop · MultiAddonManager
 
-Аддон уже загружен в [Мастерскую Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3823363089). Добавьте эту строку в конфигурацию MultiAddonManager.
+[Аддон уже загружен в Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3823363089). Добавьте строку в конфигурацию MultiAddonManager.
 
 ```cfg
 mm_extra_addons "3823363089"
 ```
+
+Если хотите свой аддон, скопируйте `Content-addonmanager/panorama/` в папку исходников аддона, соберите его в Workshop Tools, опубликуйте и укажите свой ID в MultiAddonManager.
 
 ### Сборка и доработка
 

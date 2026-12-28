@@ -1,5 +1,42 @@
 # История изменений K4System — Duels
 
+## 0.1.1
+
+### English · 28 December 2026 · SQL
+
+- Fixed a missing team point when the last player on the map died while a temporary teammate was still fighting in an arena. The plugin checks the round number, reason, winner and both scores before restoring a missing point once. A planted bomb still needs to be defused. Cleaning up an arena now preserves the main round payout.
+- After both survivors confirm a knife challenge, the fight uses the round clock. If less than 30 seconds remain after the countdown, the server adds only the missing time, rounded up to whole seconds. A live duel no longer extends the restart delay.
+- On bomb maps, a round timeout gives CT the win and settles the duel, history and XP stake. Both survivors get their original weapons, ammo, grenades, armour, helmets and defuse kits back and are protected until the restart. Kills still decide fights immediately. The game handles C4 next round.
+- Dead players and spectators keep their 30-second limit and can finish during the restart delay. `LiveTimeoutResult` now affects `!dbot` practice only.
+- The confirmation screen identifies the round clock in both languages. The start prompt appears once. History records actual fighting time, including fights over 30 seconds, without the countdown.
+- Thanks to **Star** for background JIT warm-up, cached game rules, faster player checks and less work on ordinary shots and hits. Visibility filtering runs only while needed. Ranking renders the visible page and XP checks skip empty queues. Timers, chat handlers and hooks release their references on cleanup.
+- To upgrade from 0.1.0 SQL, replace only `K4-System-Duels.dll` and `K4-System-Duels.deps.json`. Keep configuration, translations, database (schema 4) and client addon. The DLL supplies `setup.roundClock` for existing translations.
+
+### Русский · 28 декабря 2026 · SQL
+
+- Исправили потерю командного очка, когда последний игрок на карте погибал, а временный участник той же команды оставался жив на арене. После вызова завершения раунда плагин сверяет победителя, причину, номер раунда и счёт обеих команд. Недостающее очко добавляется один раз. Штатный результат игры не пересчитывается.
+- Проверка выбывания учитывает установленную C4. Если все Т погибли, а КТ живы, разминирование остаётся обязательным. При смене карты сбрасывается сохранённая ссылка на правила игры.
+- При завершении дуэли погибших сохраняется выплата за основной раунд. Временное возрождение и награда за убийство на арене учитываются отдельно.
+- Последние живые Т и КТ после вызова пятью ударами ножа играют до конца текущего раунда. Отдельный таймер на 30 секунд убран. Если после отсчёта времени меньше, модуль добавляет только недостающие целые секунды до 30 секунд боя. Время гарантируется после подтверждения условий обоими участниками.
+- При истечении времени на картах с закладкой бомбы побеждают КТ. Штатное событие TargetSaved теперь учитывается в результате дуэли, истории и расчёте ставки. Убийство до сигнала по-прежнему решает исход боя. LiveTimeoutResult управляет тренировкой с ботом.
+- При таймауте живого 1×1 оба выживших получают своё оружие, патроны, гранаты, броню, шлем и набор сапёра. Защита обоих от урона действует до перезапуска раунда, включая паузу mp_round_restart_delay. Погибших не воскрешаем. Бомбу следующего раунда выдаёт игра.
+- Живой 1×1 больше не увеличивает паузу перед рестартом. Дуэли погибших и наблюдателей сохраняют свои 30 секунд и могут закончиться в паузе. Параллельная живая дуэль не удерживает продление после завершения последней такой арены.
+- В подтверждении условий на русском и английском указано время по часам раунда. Надпись «В БОЙ!» показывается только на старте. В историю попадает фактическая длительность боя без отсчёта, включая бои дольше 30 секунд.
+- Для старого файла английских переводов новая строка времени боя подставляется из DLL. Обновлены примеры настроек, проверки правил боя, выплат, повторного начисления очка и истории.
+
+### Оптимизация Star, включённая в 0.1.1
+
+- В выпуск вошли изменения Star из SQL-сборки GENESIS от 27 декабря. Повторно устанавливать отдельное обновление оптимизации не требуется.
+- При загрузке фоновая задача подготавливает код JIT. Ссылка на правила игры используется повторно, поиск последних живых игроков останавливается после третьего кандидата.
+- Сокращены проверки выстрелов, попаданий и событий без активной дуэли. Обработчик CheckTransmit подключается на время скрытия временных участников и снимается после освобождения последнего.
+- В интерфейсе уменьшено число проверок подписей и классов Panorama. Рейтинг готовит строки только для открытой страницы. Проверка отложенной выплаты опыта пропускает обход игроков, если нет задолженности.
+- Для общего и командного чата и других команд используются отдельные обработчики. При завершении одноразовых таймеров и снятии перехватчиков освобождаются ссылки на обработчики.
+
+### Обновление с 0.1.0 SQL
+
+- Замените K4-System-Duels.dll и K4-System-Duels.deps.json между матчами. В стандартных переводах добавлена строка setup.roundClock. Её можно перенести в свои переводы или использовать встроенную.
+- Сохраните действующие config.jsonc, storage.jsonc, базу, каталог Lang и свои арены. Схема SQL остаётся версии 4. Клиентские файлы Panorama не менялись.
+
 ## 0.1.0
 
 ### 20 декабря 2026 · Установка через Steam Workshop

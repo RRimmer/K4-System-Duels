@@ -4,7 +4,9 @@ using CounterStrikeSharp.API.Core.Attributes;
 using CounterStrikeSharp.API.Modules.Commands;
 using CounterStrikeSharp.API.Modules.Entities.Constants;
 using CounterStrikeSharp.API.Modules.Utils;
+using CounterStrikeSharp.API.Modules.Timers;
 using Microsoft.Extensions.Logging;
+using Timer = CounterStrikeSharp.API.Modules.Timers.Timer;
 
 namespace K4Duels;
 
@@ -22,7 +24,8 @@ internal sealed class Member(CCSPlayerController p, int team)
     internal bool Locked, WasFrozen, Temporary;
     internal bool Warped, RetriedSpawn;
     internal MoveType_t Move, Actual;
-    internal int Score, Money, Deaths, Kills, Damage, Headshots;
+    internal int Score, Deaths, Kills, Damage, Headshots;
+    internal ArenaCash Cash;
     internal uint PawnHandle;
     internal Loadout? BeforeDuel;
     internal bool GearChanged;
@@ -47,7 +50,8 @@ internal sealed class Match(CCSPlayerController a, CCSPlayerController b, bool l
     internal Options Terms = terms;
     internal int? PreviousClock;
     internal int ExtendedClock;
-    internal bool Preparing, Equipped, Teleported;
+    internal bool Preparing, Equipped, Teleported, TimeoutRequested;
+    internal bool HoldsRestart => Flow.HoldsRestart(Teleported);
     internal bool StakeChecked, StakeReserved;
     internal readonly List<CHandle<CBasePlayerWeapon>> Issued = [];
     internal double ReadyAt;
@@ -73,9 +77,20 @@ public sealed partial class Plugin : BasePlugin
     private bool _ended, _bomb, _cleaning;
     private readonly RoundWindow _round = new();
     private double _poll;
+    private readonly WarmUp _warmUp = new();
     private static double Now => Server.CurrentTime;
-    private static CCSGameRulesProxy? Proxy => Utilities.FindAllEntitiesByDesignerName<CCSGameRulesProxy>("cs_gamerules").FirstOrDefault();
+    // The entity stays the same for the whole map: search the list of all entities only when it is gone.
+    private static CCSGameRulesProxy? _proxy;
+    private static CCSGameRulesProxy? Proxy => _proxy is { IsValid: true } ? _proxy : _proxy =
+        Utilities.FindAllEntitiesByDesignerName<CCSGameRulesProxy>("cs_gamerules").FirstOrDefault();
     private static CCSGameRules? Rules => Proxy?.GameRules;
+    // The players of Utilities.GetPlayers(), but a search that ends early does not ask the game for the other slots.
+    private static IEnumerable<CCSPlayerController> Players()
+    {
+        int max = Server.MaxPlayers;
+        for (int slot = 0; slot < max; slot++)
+            if (Utilities.GetPlayerFromSlot(slot) is { IsValid: true, Connected: PlayerConnectedState.Connected } p) yield return p;
+    }
     internal static bool Human(CCSPlayerController? p) => p is { IsValid: true, IsBot: false, IsHLTV: false, SteamID: > 0, Connected: PlayerConnectedState.Connected };
     private static bool Alive(CCSPlayerController p) => p.PawnIsAlive && p.PlayerPawn.Value is { IsValid: true, LifeState: 0, Health: > 0 };
     internal static string Safe(string name) => string.Concat(name.EnumerateRunes().Where(r => !System.Text.Rune.IsControl(r)).Take(22))
@@ -88,33 +103,34 @@ public sealed partial class Plugin : BasePlugin
     public override void Load(bool hotReload)
     {
         StartStorage();
+        _warmUp.Start();
         AddCommand("css_d", L("menu.title"), Open);
         AddCommand("css_duels", L("menu.title"), Open);
         AddCommand("css_dueladmin", L("menu.admin"), Admin);
         AddCommand("css_dadmin", L("menu.admin"), Admin);
-        AddCommandListener("say", ArenaChat, HookMode.Pre);
-        AddCommandListener("say_team", ArenaChat, HookMode.Pre);
+        Listen("say", ArenaChat);
+        Listen("say_team", ArenaChat);
         AddCommand("css_dbot", L("chat.test"), Practice);
         AddCommand("css_dy", L("chat.reply"), (p, _) => Answer(p, false));
         AddCommand("css_dn", L("chat.decline"), (p, _) => Answer(p, true));
         RegisterListener<Listeners.OnMapStart>(_ =>
         {
+            _proxy = null;
             ResetRestart();
             ResetIndicators();
             _drafts.Clear(); _practiceRequest = null;
             _hud = null; _views.Clear(); _seen.Clear(); _clicks.Clear(); _cooldown.Clear(); _hits.Clear(); _ended = _bomb = false; _poll = 0;
             _nextRewards = _nextK4Warning = 0;
         });
-        RegisterListener<Listeners.OnMapEnd>(() => { ResetRound(); _drafts.Clear(); _hud = null; _views.Clear(); });
+        RegisterListener<Listeners.OnMapEnd>(() => { ResetRound(); _proxy = null; _drafts.Clear(); _hud = null; _views.Clear(); });
         RegisterListener<Listeners.OnClientDisconnect>(Disconnected);
         RegisterListener<Listeners.OnClientPutInServer>(Scrub);
         RegisterListener<Listeners.OnCustomHudClicked>(Clicked);
         RegisterListener<Listeners.OnPlayerTakeDamagePre>(Damage);
-        RegisterListener<Listeners.CheckTransmit>(Transmit);
         RegisterEventHandler<EventPlayerBlind>(Blind, HookMode.Pre);
         RegisterEventHandler<EventPlayerHurt>((e, _) =>
         {
-            if (e.Userid is not { IsValid: true } p || !_silent.Contains(p.Slot) && !Temporary(p)) return HookResult.Continue;
+            if (NoDuel && _silent.Count == 0 || e.Userid is not { IsValid: true } p || !_silent.Contains(p.Slot) && !Temporary(p)) return HookResult.Continue;
             e.Set("userid", -1); e.Set("attacker", -1);
             return HookResult.Stop;
         }, HookMode.Pre);
@@ -141,17 +157,28 @@ public sealed partial class Plugin : BasePlugin
         RegisterEventHandler<EventRoundEnd>((e, _) =>
         {
             _ended = true;
-            _liveEnd?.Invoke(e);
-            _liveEnd = null;
+            ConfirmRoundCredit(e);
             HideTips();
             _protectedBreak = _restart != null;
             _restart?.RoundEnded(Now);
             foreach (var m in _matches.ToArray())
             {
-                if (m.Flow.CanPlayDuringBreak(m.Teleported, e.Reason)) continue;
-                var winner = m.Flow.Live && m.Flow.Stage == Stage.Fighting ?
-                    (m.Victim != null ? m.Other(m.Victim) : m.Sides.FirstOrDefault(x => x.Team == e.Winner && e.Reason is 8 or 9)) : null;
-                Finish(m, winner, L("chat.roundOver"), winner != null);
+                if (m.Flow.CanPlayDuringBreak(m.Teleported, e.Reason))
+                {
+                    CaptureRoundAward(m);
+                    // Some game modes pay out immediately after firing round_end.
+                    Server.NextFrame(() => { if (_matches.Contains(m)) CaptureRoundAward(m); });
+                    continue;
+                }
+                bool timeout = m.Flow.RoundTimeout(e.Reason, m.Victim != null, Rules is { } rules && TimeExpired(rules));
+                Member? winner = null;
+                if (m.Flow.Live && m.Flow.Stage == Stage.Fighting)
+                {
+                    if (m.Victim != null) winner = m.Other(m.Victim);
+                    else if (timeout || e.Reason is 8 or 9)
+                        winner = m.Sides.FirstOrDefault(x => x.Team == e.Winner);
+                }
+                Finish(m, winner, L("chat.roundOver"), winner != null, timeout: timeout);
             }
             _hits.Clear();
             return HookResult.Continue;
@@ -182,24 +209,48 @@ public sealed partial class Plugin : BasePlugin
         });
         RegisterEventHandler<EventWeaponFire>(Shot, HookMode.Pre);
         foreach (var cmd in new[] { "buy", "autobuy", "rebuy", "drop", "jointeam", "kill", "explode" })
-            AddCommandListener(cmd, Block, HookMode.Pre);
+            Listen(cmd, Block);
         if (hotReload) Server.NextFrame(() => { _bomb = Rules?.BombPlanted == true; });
     }
     public override void Unload(bool hotReload)
     {
+        _warmUp.Stop();
         UnhookRoundGuards();
         ResetRound();
         if (_hud is { IsValid: true }) _hud.Remove();
         _hud = null;
+        foreach (var timer in _delays.Keys.ToArray()) { timer.Kill(); Forget(timer); }
         StopStorage();
     }
+
+    // CSS never forgets a finished one-time timer and its callback, with the player and the screen it was made for.
+    private readonly Dictionary<Timer, int> _delays = [];
+    private void Delay(float seconds, Action action)
+    {
+        Timer timer = null!;
+        Action run = () => { Forget(timer); action(); };
+        timer = AddTimer(seconds, run);
+        _delays[timer] = FunctionReference.Create(run).Identifier;
+    }
+    private void Forget(Timer timer)
+    {
+        Timers.Remove(timer);
+        if (_delays.Remove(timer, out int callback)) FunctionReference.Remove(callback);
+    }
+
+    // CSS keeps one listener per handler, so a handler used for two commands stayed active after an unload.
+    // Every call passes a new delegate, and its Invoke is a handler of its own.
+    private void Listen(string command, CommandInfo.CommandListenerCallback handler) =>
+        AddCommandListener(command, handler.Invoke, HookMode.Pre);
+
     private HookResult Block(CCSPlayerController? p, CommandInfo info) =>
         p is { IsValid: true } && !_cleaning && (_parked.ContainsKey(p.Slot) ||
-            MatchOf(p.Slot) is { } m && m.Flow.Stage != Stage.Invite) ? HookResult.Handled : HookResult.Continue;
+            MatchOf(p.Slot) is { } m && m.Flow.Stage != Stage.Invite ||
+            _round.AnyProtected && _round.Protected(p.PlayerPawn.Raw) && info.GetArg(0) is "kill" or "explode") ? HookResult.Handled : HookResult.Continue;
 
     private void ResetRound(bool beforeRestart = false, bool keepResults = false)
     {
-        _liveEnd = null;
+        _pendingCredit = null;
         _ended = true;
         try
         {
@@ -214,6 +265,7 @@ public sealed partial class Plugin : BasePlugin
     {
         HideTip(slot);
         _parked.Remove(slot);
+        WatchParked();
         if (_practiceRequest?.Owner.Slot == slot) _practiceRequest = null;
         _hits.Remove(slot);
         _drafts.Remove(slot);
@@ -229,7 +281,7 @@ public sealed partial class Plugin : BasePlugin
     private static bool IsDuelist(CCSPlayerController p) => p.IsValid && !p.IsHLTV && p.TeamNum is 2 or 3 && Alive(p);
     private CCSPlayerController? LastEnemy(CCSPlayerController p)
     {
-        var all = Utilities.GetPlayers().Where(x => IsDuelist(x) && !Temporary(x)).ToArray();
+        var all = Players().Where(x => IsDuelist(x) && !Temporary(x)).Take(3).ToArray();
         if (all.Length != 2 || !all.Any(x => x.Slot == p.Slot)) return null;
         return all.FirstOrDefault(x => x.TeamNum != p.TeamNum && (Human(x) || BotPlayer(x) && SoloCreator(p)));
     }
@@ -265,7 +317,7 @@ public sealed partial class Plugin : BasePlugin
         if (!Human(p) || !ReadyForPlay(p!)) return;
         if (_drafts.TryGetValue(p!.Slot, out var draft)) draft.NameUntil = 0;
         var owner = p!.SteamID;
-        AddTimer(.2f, () =>
+        Delay(.2f, () =>
         {
             if (!Human(p) || p.SteamID != owner) return;
             if (MatchOf(p.Slot)?.Flow.Committed == true) return;
@@ -277,7 +329,7 @@ public sealed partial class Plugin : BasePlugin
         if (!Human(p) || !ReadyForPlay(p!)) return;
         if (!Creator(p!)) { Tell(p, L("error.creator")); return; }
         var owner = p!.SteamID;
-        AddTimer(.2f, () =>
+        Delay(.2f, () =>
         {
             if (!Human(p) || p.SteamID != owner || !Creator(p)) return;
             if (MatchOf(p.Slot) != null) { Tell(p, L("error.finish")); return; }
@@ -299,7 +351,7 @@ public sealed partial class Plugin : BasePlugin
         }
         if (!Human(p) || MatchOf(p!.Slot) is not { } m || m.Flow.Committed) return;
         var stage = m.Flow.Stage;
-        AddTimer(.15f, () =>
+        Delay(.15f, () =>
         {
             if (!_matches.Contains(m) || m.Flow.Committed || !Human(p) || m.Find(p.Slot)?.Id != p.SteamID) return;
             if (decline) Finish(m, null, L("chat.cancelled"));
@@ -357,7 +409,7 @@ public sealed partial class Plugin : BasePlugin
     private string? ApplyXpMinimum(Match m)
     {
         if (m.Flow.Practice || m.StakeChecked) return null;
-        int online = Utilities.GetPlayers().Count(Human);
+        int online = Players().Count(Human);
         bool reset = m.Flow.UpdatePopulation(online, _settings.MinPlayers);
         if (!m.Flow.XpRestricted) return null;
         var message = L("setup.minPlayersXp", online, _settings.MinPlayers);
@@ -472,10 +524,10 @@ public sealed partial class Plugin : BasePlugin
     }
 
     private void Finish(Match m, Member? winner, string reason, bool scored = false, int leaving = -1,
-        bool expiredWithoutResult = false)
+        bool expiredWithoutResult = false, bool timeout = false)
     {
         if (!_matches.Remove(m)) return;
-        if (m.Flow.Live && scored && winner == null && Rules?.WarmupPeriod == false)
+        if (m.Flow.ProtectSurvivors(scored, timeout, winner == null) && Rules?.WarmupPeriod == false)
             foreach (var side in m.Sides) _round.Protect(side.PawnHandle);
         _cleaning = true;
         try
@@ -499,7 +551,7 @@ public sealed partial class Plugin : BasePlugin
                     if (x.PickupBlocked is bool blocked && p.PlayerPawn.Value is { IsValid: true, WeaponServices: { } ws } pawn &&
                         pawn.EntityHandle.Raw == x.PawnHandle) ws.PreventWeaponPickup = blocked;
                     if (x.Temporary) Restore(x, p, park: _protectedBreak && !expiredWithoutResult);
-                    else if (x.GearChanged) RestoreLive(x, p, m.Flow.ReturnGear(scored, result), !scored && !_ended);
+                    else if (x.GearChanged) RestoreLive(x, p, m.Flow.ReturnGear(scored, result, timeout), !scored && !_ended);
                     if (x.Bot) continue;
                     if (m.Flow.Stage != Stage.Fighting)
                         Tell(p, scored && winner != null ? L("chat.winner", winner.Name) : reason);
@@ -512,8 +564,8 @@ public sealed partial class Plugin : BasePlugin
         finally
         {
             _cleaning = false;
-            if (m.Teleported) ReleaseRestart();
-            RestoreClock(m);
+            if (m.HoldsRestart) ReleaseRestart();
+            if (!scored) RestoreClock(m);
             RemoveDropped(m);
             _nextIndicators = 0;
             if (!_ended && m.Reserved != null) RefreshArenas();

@@ -120,6 +120,13 @@ internal sealed class Language
             {
                 var entries = JsonSerializer.Deserialize<Dictionary<string,string>>(File.ReadAllText(file), StorageConfig.Json)
                     ?? throw new JsonException();
+                // DLL-only upgrade from 0.1.0: supply the new label without changing
+                // the existing Russian fallback for missing or invalid translations.
+                if (code == "en" && !entries.ContainsKey("setup.roundClock"))
+                {
+                    var defaults = JsonSerializer.Deserialize<Dictionary<string,string>>(ConfigFiles.Resource("en.jsonc"), StorageConfig.Json)!;
+                    loc.words["setup.roundClock"] = defaults["setup.roundClock"];
+                }
                 foreach (var (key, value) in entries)
                 {
                     if (!original.TryGetValue(key, out var source)) continue;

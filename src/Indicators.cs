@@ -70,11 +70,10 @@ public sealed partial class Plugin
         if (!showMarks && _markers.Count != 0) ClearMarkers();
         bool check = _queue != null && !_ended && !_bomb && Free.Any() && !_matches.Any(m => m.Flow.Live);
         if (!check && !showMarks) { if (_tips.Count != 0) HideTips(); return; }
-        var players = Utilities.GetPlayers();
-        if (showMarks) UpdateMarkers(players);
+        if (showMarks) UpdateMarkers(Utilities.GetPlayers());
         if (!check) { HideTips(); return; }
 
-        var alive = players.Where(p => IsDuelist(p) && !Temporary(p)).Take(3).ToArray();
+        var alive = Players().Where(p => IsDuelist(p) && !Temporary(p)).Take(3).ToArray();
         if (alive.Length != 2 || alive[0].TeamNum == alive[1].TeamNum || alive.Any(p => MatchOf(p.Slot) != null))
         {
             HideTips();

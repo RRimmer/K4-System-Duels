@@ -7,7 +7,7 @@ $ErrorActionPreference='Stop'
 if($CssRoot){$CssRoot=(Resolve-Path -LiteralPath $CssRoot).Path}
 $project=[xml](Get-Content -LiteralPath "$PSScriptRoot\src\K4-System-Duels.csproj" -Raw)
 $version=$project.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
-if($version -ne '0.1.0'){throw 'Expected version 0.1.0'}
+if($version -notmatch '^\d+\.\d+\.\d+$'){throw 'Expected a three-part plugin version'}
 if($CompilePanorama){& "$PSScriptRoot\compile-panorama.ps1"}
 foreach($file in 'layout/custom_game/k4_duels.vxml_c','styles/custom_game/k4_duels.vcss_c'){
     if(!(Test-Path -LiteralPath "$PSScriptRoot/Game-addonmanager/panorama/$file")){throw 'Run compile-panorama.ps1 or use -CompilePanorama first.'}

@@ -99,6 +99,7 @@
   "setup.xp": "Опыт",
   "setup.noXp": "Без опыта",
   "setup.minPlayersXp": "Доступно только «Без опыта». На сервере {0} из {1} необходимых игроков.",
+  "setup.roundClock": "До конца раунда (мин. 30 с)",
   "setup.seconds": "{0} секунд",
   "setup.with": "с {0}",
   "setup.knifeHelp": "Для ножа доступны классика и 1 HP",
